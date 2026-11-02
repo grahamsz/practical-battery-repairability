@@ -1,0 +1,232 @@
+V1.11 UPDATE
+See FULL_DISCHARGE.md for the current named-run, DS18B20, flash archive and CSV behavior.
+The historical V1.10 notes below are retained for context and are superseded where they differ.
+
+VALIDATION RECORD — 2026-10-13 — V1.10 INA ACQUISITION FOLLOW-UP
+
+USER-REPORTED HARDWARE BEHAVIOR (NOT INDEPENDENTLY MEASURED HERE)
+- The previous BENCH firmware discharges against the user's supply and load.
+- Previously EGO was WAIT_PACK with GPIO10 approximately 1.68V LOW and 3.36V
+  HIGH. The battery DATA side was approximately 1.5V LOW and 4.88V HIGH.
+- On October 9 the user replaced R_EGO5 (DATA-to-5V) from 470 ohms to 1k and
+  reported that communications now work beautifully. This supports excessive
+  pull-up loading as the cause. No post-change waveform or quantified sweep
+  timing was supplied. The 3.3V-side pull-up remains 10k.
+- V1.3 was subsequently used by the user, who reported inability to restart
+  after OFF, stopped group polling, a persistent Partial warning and about
+  -0.002A idle current. No calibrated comparison, gap log or stress result was
+  supplied. V1.4 addresses the software behavior; the idle offset is unchanged.
+
+- On October 13, the user reported INA238 I2C read failed, then INA238 stale
+  with Load ON unavailable in the main view. No serial trace or timing of the
+  fault relative to startup/hotspot association was supplied. Root cause is
+  unconfirmed; V1.10's task placement and bus speed require physical testing.
+
+ACTUALLY RUN FOR V1.10
+1. Full ESP32-S3 compile/link with Arduino-ESP32 3.3.0, installed IDF
+   v5.5-1-gb66b5448e0, 16MB QIO 80MHz flash / 8MB OPI PSRAM settings.
+   Bundled esp_lcd ST7789/I80, Wire, esp_wifi, esp_netif and esp_http_server
+   compile/link. Application, bootloader and partition images were generated
+   with esptool 5.0.0. No project compiler warnings in the final build log.
+   tools/build.py uses installed platform recipes; Arduino CLI was unavailable.
+   It also regenerates the embedded dashboard from web/dashboard.html.
+
+2. Host C++17 tests of the production codec, controller, math, buttons, session
+   meter and web command/history helpers: 1065 assertions passed under Address-
+   Sanitizer and UndefinedBehaviorSanitizer. Leak scanning is disabled because
+   this execution environment uses ptrace. Coverage includes:
+   - V8 ADJUST-zero and cell-1 known vectors; 73 bits / 58.4ms, CRC/timing/length
+     rejection, AA40, 79us pulse rejection, capture epoch and late-frame windows.
+   - INA238 signed16 extrema, negative current and die temperature, unsigned24
+     power, calibration=4000, conversion flags, saturation, shunt/current check.
+   - V1.10 production acquisition sequence compiled on the host: fail each of
+     nine config/status/data transfers in turn, stop at the first failure,
+     retain register/stage detail, never decode partial data as a valid sample.
+     Reject config changes/overflow, preserve benign conversion-not-ready,
+     accept a simulated exactly-20ms read and reject 20.001ms as INA_TIMING
+     rather than a transfer failure. Both timing and transfer faults command
+     LOW, block automatic link recovery and remain latched after healthy reads.
+   - Fresh handshake/14S metadata/three unloaded sweeps -> READY -> explicit ON.
+   - Immediate group cutoff, no restart from COMPLETE/FAULT, LOW before reset,
+     old-generation rejection and pending STOP rejection at the HIGH write.
+   - Normal OFF -> fresh unloaded observation -> READY -> explicit restart,
+     with session/energy retained, no automatic HIGH, and an in-flight sweep
+     excluded from the new baseline. Repeated OFF does not reset observation.
+     Cutoff keeps reading subsequent groups without permitting another START.
+   - Cumulative session load-time limit persists through repeated ON/OFF.
+   - Harmless 60ms/100ms/200ms startup conversion-not-ready sequence does not
+     mark accounting partial or refresh the sample age. Genuine I2C errors,
+     long gaps, repeated failures and staleness preserve missing-time evidence.
+   - Automatic link recovery: new transport generation, old replies/commands
+     rejected, cleared metadata, full fresh handshake and three sweeps before
+     READY, preserved user session/energy, no automatic load restart, retries
+     bounded at 250ms/500ms/1s. Independent faults override recovery; a prior
+     cutoff and hard RMT faults cannot be bypassed. V1.8 checks rejection one
+     microsecond before the new deadline, recovery at the deadline, repeated
+     faults not postponing it, exact retry delays/three-attempt cap, and stale
+     INA/residual current preventing recovery. Wire timeout settings retain
+     425ms response, 20ms pending/busy and 200ms TX-watchdog values.
+   - Default overhead = 1.25W: one simulated hour adds 1.25Wh and 1.25/V Ah
+     separately. Voltage-dependent current, OFF accumulation, null at invalid
+     voltage and exclusion of gaps. Signed measured values/safety unchanged.
+   - Injected I2C/config/flags/RMT/rearm/capture/critical-queue/query/session/
+     topology/temperature/current/reverse/Makita faults; stale INA/cells/temps.
+   - Load-not-conducting, run limit and persistent failed-OFF fault across reset
+     and profile changes. Current is retained after commanded OFF.
+   - Per-run trapezoidal Ah/Wh with clipped transition times, missing samples,
+     partial results and finalization; no integration of nonexistent counters.
+   - Full simulated hour at 2A / 112W => 2Ah / 112Wh in the session meter.
+     Positive-only zero crossings, gap exclusion, duplicate/out-of-order
+     samples, staleness, continuing measurement after OFF, failed-off current,
+     and clearing session totals only on reset/profile changes.
+   - EGO remains WAIT_PACK with INA-only measurements. Explicit BENCH mode
+     requires fresh pause acknowledgement and ten healthy unloaded samples;
+     ten-second limit, bounded supply limits, all independent faults and rearm.
+   - Production physical gestures: held-at-boot rejection, debounce, short
+     page press, three-second profile hold/release only while OFF, one-second
+     run hold/release, simultaneous-button cancellation, generation changes.
+   - Production EGO diagnostic observer counters/ages; invalid frames cannot
+     satisfy handshake. Diagnostics cannot authorize discharge.
+   - Production web START application: wrong generation, expired/future queued
+     requests, physically held stop button, urgent-stop HIGH rejection,
+     missing/stale cell prerequisites, START after STOP, accepted request ack.
+   - Chart points retain measured current when OFF, mask missing/stale sensors,
+     omit pack temperatures in BENCH; history bounds/wrap/session reset.
+   - JSON finite/null conversion and bounded-buffer overflow detection.
+
+3. Production HTTP snapshot serializer is host compiled and parsed with Python
+   JSON: initial missing values, 14 cells, nominal capacity, live measurements,
+   session energy, stale/null sensors, explicit missing load sensor, failed-off
+   latch and READY gating. Also: gap duration/cause, negative idle current,
+   separate overhead/pack estimates, group rebound/reference age, per-reply
+   chart timestamps and a full 600-point group-history response within 256KiB.
+   V1.7 also checks recorded ON/OFF timestamps and zero before the first start.
+   V1.10 checks INA read duration and last error serialization.
+   These are the exact serializers used by Web.cpp.
+
+4. Production dashboard JavaScript runs in Node 20.18.1 with mocked DOM/canvas
+   and API responses. Checks metadata/values, current after OFF/fault, null and
+   partial states, command headers and controller acknowledgement, STOP, reset
+   confirmation, session/boot changes, offline START disabling, and finite chart
+   coordinates for full/narrow widths and all 14 groups over 14,400 points.
+   Checks rebound/last-loaded resistance age, estimated whole-pack values,
+   and link recovery preserving charts while changing command generation.
+   New V1.5 tests exercise display-only zero floors for measured and estimated
+   A/W, unchanged raw negative values, preserved null/NaN and signed temperature,
+   data-gap breaks and duplicate group timestamps. Sample each generated cubic
+   segment to check it stays within adjacent values (no negative undershoot).
+   Check that load-command transitions remain straight. There is no external
+   JavaScript/chart dependency; Google Fonts are optional with offline fallbacks.
+   Jitter checks cover the reduced ±0.5mV bounds across all 14 groups/times,
+   repeatability, both offset signs, missing-value preservation, exact plots
+   when disabled, toggle redraws, unchanged stored history and raw cell cards.
+   V1.7 checks both marker labels on every chart, exact ON position, right-edge
+   label placement, absent/invalid/out-of-window markers, and reversed ON/OFF
+   order after restart. Filter tests verify attenuation of 10mV fluctuations,
+   immediate 50mV sag/rebound and exactly-20mV steps, no curve rounding of steps,
+   reset at sampled/recorded load transitions and gaps, duplicate reply rejection,
+   smoothing before jitter, raw plots with filters disabled, toggle redraws,
+   unchanged history and no filtering of other chart types.
+   V1.10 checks actual transfer-register/byte-count detail, age, attempt duration,
+   no-valid-reading status, last sensor error, and timing-vs-transfer fault text.
+   This is behavioral testing, not real browser rendering or WiFi traffic.
+   Chrome and Playwright's cached headless shell could not launch inside this
+   sandbox (socket/shutdown Operation not permitted). No visual browser pass
+   is claimed. The V1.5 Firefox attempt also failed: Snap requires writes to
+   read-only user/runtime paths. Outbound DNS blocked a direct font download;
+   Google font delivery is not claimed tested. tests/test_dashboard.cjs remains
+   runnable independently with Node. Font API syntax follows Google's docs.
+
+5. Reference SHA256 and byte-for-byte marked V8 codec preservation are checked
+   by tools/test.py. EgoTransport.cpp has not changed from the working V1.2
+   build. GPIO routing, open-drain timing, receiver and decoder are unchanged.
+   V1.5 hashes also confirm controller/safety, INA acquisition/math, SessionMeter,
+   raw snapshot/history serialization and command validation match V1.4.
+   V1.7 was compared byte-for-byte with the archived V1.6: EGO transport/codec,
+   controller/safety, INA acquisition/math, session integration, raw history
+   model, snapshot types and command validation are unchanged. HTTP snapshot
+   serialization adds only the recorded loadStarted timestamp.
+   V1.8 was compared against archived V1.7: transport/codec, controller model
+   and task, INA acquisition/math, integration, raw history, snapshot types/
+   serialization, command validation and dashboard are unchanged. The faster
+   retry schedule is a Config.h change with an OFF-settling lower-bound check.
+
+6. Linker address audit confirms protocol/control objects, critical queues,
+   ISR context, snapshots and all static task stacks (including Network) are
+   internal SRAM. RMT callbacks remain in IRAM. Chart history and HTTP batch/
+   response buffers are allocated explicitly in PSRAM; HTTP stack explicitly
+   requests internal SRAM. Memory reports are in firmware/memory-audit.txt.
+   This does NOT make the prebuilt RMT driver cache-safe: its ISR_IRAM_SAFE
+   and RECV_FUNC_IN_IRAM options remain disabled.
+
+7. Source review: WiFi nvs_enable=0 and WIFI_STORAGE_RAM; first radio startup
+   (including possible PHY calibration persistence) precedes RMT initialization,
+   with LEN LOW. Runtime reconnection does not stop/reinitialize the radio.
+   No OTA, logging-to-flash or settings writes were added. UI/network never
+   owns LEN; OFF and RESET use the existing emergency latches.
+
+V1.9 CONFIGURATION CHECK
+Compared WifiCredentials.h with the archived V1.8: only the local SSID changed.
+The password was unchanged. The actual
+phone hotspot was unavailable here, so association/DHCP/dashboard access on it
+still require a hardware check. ESP32-S3 requires a 2.4GHz hotspot.
+
+V1.10 SOURCE CHECK
+Compared with V1.9: EGO transport/codec, INA scaling math, session integration,
+web command validation and WiFi credentials are unchanged. Acquisition was
+extracted to InaAcquisition.h for host fault injection; its same 20ms whole-read
+limit now reports a separate INA_TIMING fault. InaSample carries read duration
+and failure detail; controller shutdown uses that detail without relaxing any
+prerequisite. INA runs on core 1 below control/EGO; bus clock is fixed 100kHz.
+
+UPLOAD STATUS
+No accessible USB serial device exists in this session. Images were
+built and checksum-verified; they were not flashed by this agent. Run
+python3 tools/upload.py --port /dev/ttyACM0 in the user's local terminal with
+USB-only LilyGO power and PCB/pack-derived 5V disconnected. --check validates
+images/command only and is not an upload.
+
+NOT RUN HERE / REQUIRED ON HARDWARE
+- Flash V1.10; check LCD orientation/colors/readability and actual button feel.
+- Check the cyberpunk UI and requested fonts in desktop/mobile browsers, with
+  internet and offline fallback. Confirm A/W floors, smooth curves, sharp load
+  transitions and retained gaps; reverse-current faults must still trigger.
+  Check ON/OFF markers, optional ±0.5mV jitter and small-change smoothing on
+  the group chart. Disable both options to compare original sample values.
+- With Pixel_2079, measure INA read time and freshness during association,
+  reconnects and HTTP traffic. Verify EGO/RMT still meets timing with INA on
+  core 1. Check physical 100kHz bus behavior and real fault register/age details.
+  No live INA read or timing measurement was available in this environment.
+- Join the user's 2.4GHz WiFi network, obtain DHCP, open the displayed IP on a
+  phone/computer; verify layout in an actual browser, Load ON/OFF acknowledgement,
+  New session reset and recovery after browser refresh/network interruption.
+- Validate RAM allocations, task stack headroom, real HTTP socket delays and
+  simultaneous clients. Check INA and RMT behavior during page/history loads,
+  router loss/reconnection, WiFi transfers and regular LCD updates. A build or
+  browser mock cannot establish callback latency/capture correctness on S3.
+- Confirm a fresh EGO handshake and continuous sweeps/temperature queries with
+  the physical 1k pull-up; inspect CRC, capture/rearm and critical-delivery counts
+  through Serial REPORT. No real V1.10 sweep-frequency measurement is claimed.
+- Scope LEN at power-up/reset/watchdog and throughout network connection; verify
+  no uncommanded pulse. Confirm physical stop independently of browser/network.
+- Compare INA238 polarity/scaling and session/run integrals with reference
+  instruments and a timed load, including endpoint windows and small idle current.
+  Software integration is limited by ~50.5ms conversion / 100ms polling.
+- Exercise real cutoff, temperature/current limits, broken EGO/I2C, no-load and
+  safe failed-OFF simulation; check positive residual current remains visible and energy
+  continues accounting for a conducting load after the OFF command.
+- Repeat manual ON/OFF, confirm groups/temperatures continue, observe rebound
+  and explicit re-start after three fresh sweeps. Inject link timeout/loss;
+  verify fresh handshake recovery and no spontaneous load restart. Confirm
+  hard sensor/driver/switch faults remain latched and old replies are rejected.
+  Verify the new 250ms/500ms/1s re-arm delays with real traffic, including late
+  replies and pack wake behavior. Full recovery still includes handshake and
+  three sweeps; no hardware recovery-time measurement is claimed here.
+- Measure board 5V demand/buck efficiency to calibrate the separate 1.25W
+  estimate; no such physical measurements were available for this build.
+- Long-duration acquisition up to four hours, PSRAM ring wrapping, reduced
+  chart history, RTOS timing, and source/USB backfeed protection.
+
+INA die temperature is not external load/Q2 temperature. No load temperature
+sensor or independent hardware load watchdog exists. No S3 compile or simulation
+is presented as a successful hardware discharge test or unattended-safe operation.

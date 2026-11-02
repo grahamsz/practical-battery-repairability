@@ -1,0 +1,150 @@
+V1.14 UPDATE
+See FULL_DISCHARGE.md for the current named-run, DS18B20, flash archive and CSV behavior.
+The historical V1.10 notes below are retained for context and are superseded where they differ. Named-run downloads use one wide CSV row per binary archive record, with named columns and blank fields for other record types.
+
+CSV OUTPUT — V1 INA238 + BENCH PROFILE
+Every record begins with its type and monotonic microsecond timestamp since
+ESP startup. No wall clock/NTP. Nan means unavailable. Values are snapshots;
+group and INA measurements are not synchronous. All queues are bounded RAM.
+Console/USB disconnection can lose logs without invalidating acquisition;
+critical acquisition queue loss instead faults and disables LEN.
+The final field of every INA/CELL/SWEEP/EVENT/RAW record is profile (EGO or
+BENCH). There are no CELL/SWEEP records produced by BENCH acquisition. Old
+queued EGO logs can finish streaming after a mode change; their profile and
+timestamps are preserved.
+
+INA fields:
+  type,t_us,bus_V,shunt_V,load_A,branch_W,run_Ah,run_Wh,die_C,diag_hex,
+  valid,new_conversion,state,LEN_command,error,covered_us,incomplete,
+  shunt_integral_Ah,register_power_integral_Wh,register_power_W,profile
+One per 100ms read attempt. Invalid attempts have valid=0 and missing numeric
+values; they are not zero samples. Repeated old conversions do not advance the
+last valid timestamp. Totals are software estimates from valid sample pairs.
+No INA228 charge or energy counters exist on this hardware.
+
+CELL fields:
+  type,reply_us,group_1_based,V,matched_A,current_age_us,current_valid,state,LEN,profile
+One per accepted CRC-valid group reply, including the cutoff group. A current
+estimate may be unavailable/unstable even when the voltage is valid.
+
+SWEEP fields:
+  type,last_reply_us,number,sum_V,min_V,min_group,max_V,max_group,spread_V,
+  first_reply_us,last_reply_us,request_to_last_us,first_request_us,reply_span_us,
+  V1..V14,reply_us1..reply_us14,age_us1..age_us14,profile
+Ages are relative to the record timestamp, not when USB eventually transmits
+it. number starts at 1 for each diagnostic session. Incomplete working sweeps
+are never emitted as complete. The next sweep does not invalidate the prior
+complete snapshot.
+
+EVENT fields:
+  type,t_us,state,LEN,reason,detail,message,log_loss_total,run_Ah,run_Wh,
+  incomplete,load_on_us,load_off_us,profile
+State transitions encode HANDSHAKE, READY, DISCHARGING (START), COMPLETE
+(cutoff/bench timer), OBSERVE with user-stop reason (manual OFF), and FAULT. Explicit RESET/profile change and log
+queue loss are also recorded.
+Auxiliary console messages have BOOT/0 metadata; only state-transition/reset
+records describe controller state. INA/CELL carry state after event processing and LEN reconstructed at their
+sample/reply timestamp from the recorded ON/OFF transitions.
+Nonessential EVENT records can also drop; the loss count is retained in REPORT.
+
+Query failure detail: 1..14 group; 100/101 temperature channel 0/1;
+200 topology; 201 CAP; 300 ADJUST. Temperature-limit detail is channel 0/1;
+cutoff/invalid/stale-group detail is group 1..14. RMT driver errors use the
+low 16 bits of esp_err_t. INA faults can include DIAG_ALRT flags.
+
+RAW fields:
+  type,t_us,TX/RX/AA40,byte0_hex,...,profile
+RAW ON/OFF affects nonessential logging only. Invalid CRC/timing frames are
+counted but never turned into cell data.
+
+REPORT, REPORT_GROUP and REPORT_POLICY are extended diagnostic records with
+named fields after the identifying timestamp/group. REPORT captures one
+coherent snapshot. REPORT_GROUP includes all three baseline reply timestamps,
+sag, apparent resistance, validity and matched-current age. Report output may
+be delayed by disconnected USB; the timestamp remains that of the snapshot.
+Current and R validity are separate from cell voltage validity.
+Reports append named PROFILE, BENCH_MAX_V and BENCH_SAMPLES fields. RUN_US
+in REPORT_POLICY is the shared policy bound; BENCH also has the fixed 10s cap.
+BENCH reports leave group, baseline, nominal CAP and pack temperatures unavailable.
+
+V1.1 appends REPORT_EGO after REPORT_POLICY in a REPORT response. Named fields:
+  GEN,DIAG_AT,LINK,GPIO,LEVEL,RX_ON,TX_BUSY,HALT,ACTIVITY_AT,FRAME_AT,
+  RX,CMD,AA40,START,ADJUST,TX,CRC,TIMING,LENGTH,LAST,SYMBOLS,BITS,
+  LOW_MIN_US,LOW_MAX_US,WIRE,VALUE,INA_DIE_C,PROFILE,BENCH_MAX_V,BENCH_SAMPLES
+DIAG_AT is the transport snapshot time; the record timestamp is the controller
+snapshot time. Zero activity/frame timestamps mean not observed in this
+generation. Counters describe captures decoded within the current epoch;
+CMD/START/ADJUST/AA40 count CRC-valid frames, not guaranteed accepted replies.
+Activity includes own TX edges. TX counts submitted commands. LEVEL/RX_ON are
+instantaneous sampled state. WIRE/VALUE refer only to the last COMMAND frame.
+These diagnostics are observational and never satisfy safety prerequisites.
+
+V1.2 extends REPORT_EGO after INA_DIE_C, before PROFILE, with:
+  CB,IDLE_CB,LOW_CB,QUEUED,OLD_EPOCH,CB_AT,CB_SYMBOLS,CB_FIRST,
+  RX_CHANNEL,INPUT_GPIO,HW_RX_ON,DIV,IDLE_TICKS,FILTER_TICKS,FILTER_ON,
+  MEM_BLOCKS,HW_STATUS,HW_IRQ
+CB/IDLE_CB/LOW_CB/QUEUED are unsigned callback counter deltas since generation
+reset; callbacks while reception is deliberately disabled count only in CB.
+CB_FIRST/HW_STATUS/HW_IRQ are hex. CB_AT is expanded to monotonic microseconds.
+Callback statistics are copied coherently under a short lock before rearming.
+RX_CHANNEL uses S3 physical numbering (normally 4); INPUT_GPIO is the current
+matrix route. Hardware register reads are observational and not an atomic
+snapshot of the peripheral. FILTER_TICKS is in source clocks; IDLE_TICKS is in
+channel clocks. These fields must not be interpreted as equal time units.
+
+V1.3 appends SESSION_Ah, SESSION_Wh and SESSION_PARTIAL key/value fields to each
+REPORT line after the existing BENCH_SAMPLES field. These are continuously
+integrated positive branch-delivery totals since boot/reset/profile change,
+including measured current when LEN is OFF. INA and EVENT Ah/Wh columns retain
+the original per-run integration meaning. Web charts use session totals.
+
+V1.4 adds SESSION_GAPS, MISSING_US, READ_ERRORS, LAST_READ_ERROR,
+EST_PACK_Ah, EST_PACK_Wh, LINK_RECOVERIES and LAST_LINK_ERROR to REPORT's
+summary line. Estimates include configurable unmeasured tester overhead;
+INA/CELL values and run/session measured integrals are not calibrated/offset.
+Automatic monitoring recovery emits an EVENT and preserves user-session
+energy/history, but clears pack metadata and starts a new transport generation.
+
+HTTP /api/state includes generation (acquisition/command epoch) and sessionId
+(user session, stable through automatic link recovery). History's generation
+field is the user sessionId. Browser charts reset on boot/user-session changes,
+not a pack-link retry. Each history point is:
+  [t_ms,sequence,bus_V,branch_A,branch_W,pack0_C,pack1_C,board_C,
+   branch_Ah,branch_Wh,LEN,branch_partial,[[G1_V,age_ms],...,[G14_V,age_ms]],
+   estimated_pack_A,estimated_pack_W,estimated_pack_Ah,estimated_pack_Wh,
+   estimated_overhead_W,estimate_partial]
+Unusable values are JSON null. A group's reply time is t_ms minus its age_ms;
+duplicate captured group readings are not plotted as fresh samples. At most
+600 points per response; older history may be reduced. Partial flags refer to
+accounting gaps; lack of calibration is separately labelled on all estimates.
+
+V1.5 floors A/W on the LCD/dashboard and chart rendering only. All CSV fields,
+HTTP snapshot values and history records remain signed; analysis/export can
+still inspect negative offsets or reverse current. Curve smoothing runs only
+in the browser and never alters stored samples or firmware integration.
+
+V1.6 adds optional visual jitter (±0.005V) only while rendering group charts in
+the browser. CSV, HTTP/history data, group cards and derived measurements keep
+the exact original voltages. The chart labels the effect and can disable it.
+
+V1.7 reduces the visual jitter to ±0.0005V and adds optional step-aware group
+chart smoothing. These effects never change CSV, HTTP/history or calculations.
+/api/state adds loadStarted: the latest controller-recorded load ON time in
+monotonic milliseconds, or zero before a start. recoveryStarted is the latest
+recorded OFF time (zero before one); both chart markers use these timestamps.
+Neither is a browser click time. Existing history layout is unchanged.
+
+V1.10 appends INA_READ_US, INA_LAST_ERROR, INA_ERROR_DETAIL, I2C_HZ and INA_CORE
+to REPORT's summary. /api/state adds inaReadUs and inaLastError. The read time
+is the latest acquisition attempt duration, not ADC integration time. inaAge
+continues to refer to the last valid reading; failed attempts do not refresh it.
+For INA I/O/init failures, EVENT/detail and InaSample.errorDetail encode:
+  high byte = register address; 0xFF for bus initialization
+  low byte  = 0x1n register-select status n, 0x2n read returned n bytes,
+              0x3n read buffer ended after n bytes, 0x4n write status n,
+              0x50 unexpected device ID, 0x60 bus initialization failed.
+Zero detail on an init/config mismatch means no Wire-stage failure was captured.
+INA_TIMING / "INA238 read took too long" means transfers succeeded but the
+whole acquisition exceeded the unchanged 20ms budget. Its detail is elapsed
+milliseconds (saturated at 65535); the attempt remains invalid and faults OFF.
+INA/CELL/SWEEP CSV column layouts and measured-value semantics are unchanged.

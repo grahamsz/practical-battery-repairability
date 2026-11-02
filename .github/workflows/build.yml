@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 Arduino core 3.3.12
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Prepare firmware sources
+        run: |
+          cp firmware/BatteryBench/WifiCredentials.example.h firmware/BatteryBench/WifiCredentials.h
+          python3 tools/embed_web.py
+      - name: Compile Battery Bench for ESP32-S3
+        run: |
+          arduino-cli compile \
+            --fqbn 'esp32:esp32:esp32s3:FlashSize=16M,FlashMode=qio,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,LoopCore=1,EventsCore=0,CPUFreq=240' \
+            --output-dir build/firmware \
+            firmware/BatteryBench
+      - uses: actions/upload-artifact@v4
+        with:
+          name: battery-bench-esp32s3
+          path: build/firmware/*.bin
+
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: writeup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: practicum-paper
+          path: writeup/main.pdf

@@ -1,0 +1,50 @@
+\documentclass[12pt,letterpaper]{scrartcl}
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\usepackage{csquotes}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=mla]{biblatex}
+\addbibresource{references.bib}
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{Stewart \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{fancy}
+\begin{center}
+\vspace*{1.5in}
+{\Large Practical Battery Repairability\par}
+\vspace{0.5in}
+Diagnosing and Repairing Digitally Managed Battery Packs\par
+\vfill
+Graham Stewart\par
+Creative Technologies and Design: Social Impact Practicum\par
+ATLAS Institute, University of Colorado Boulder\par
+Faculty supervisor: Wayne Setzer\par
+Fall 2026\par
+\end{center}
+\end{titlepage}
+
+\section*{Project and contribution}
+Describe the project question, your role, and the people or communities affected.
+
+\section*{Methods and work completed}
+Describe Battery Bench, the battery tests, repair experiments, and manufacturer-resource research. Cite external material with \verb|\autocite{key}| and link each experimental result to a run ID in the data manifest.
+
+\section*{Findings and challenges}
+Summarize what the measurements established and what remains uncertain.
+
+\section*{Reflection and next steps}
+Explain what changed in your understanding of practical repairability and how the work could continue.
+
+\clearpage
+\printbibliography[title={Works Cited}]
+\end{document}

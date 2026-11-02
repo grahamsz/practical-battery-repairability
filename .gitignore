@@ -1,0 +1,22 @@
+# Local Wi-Fi credentials and firmware outputs
+firmware/BatteryBench/WifiCredentials.h
+build/
+*.elf
+*.map
+*.bin
+*.pyc
+__pycache__/
+
+# LaTeX intermediates; source and bibliography stay tracked
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+writeup/main.pdf

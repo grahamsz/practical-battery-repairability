@@ -7,7 +7,8 @@ This repository contains the Battery Bench diagnostic firmware, reporting code, 
 - `firmware/BatteryBench/`: Arduino ESP32-S3 sketch and custom partition table.
 - `firmware/web/`: dashboard source embedded into `Dashboard.h` by `tools/embed_web.py`.
 - `analysis/`: CSV report generator.
-- `data/runs/`: unmodified run exports and their manifest.
+- `data/runs/`: original run exports, renamed by pack and run ID, and their manifest.
+- `data/combined/`: merged CSV archives for discharges spanning multiple runs.
 - `reports/`: selected generated reports.
 - `writeup/`: MLA practicum paper and bibliography.
 - `hardware/`: space for electronics and editable CAD sources.
@@ -23,4 +24,4 @@ The earlier `docs/README.txt` describes the original workspace and build, includ
 
 ## Data
 
-Original CSV exports are kept unchanged. The manifest ties a test ID and pack to each export; generated Markdown and SVG reports can be regenerated with `python3 analysis/report_run.py data/runs/<file>.csv -o reports/<report>.md`. A combined 5 Ah discharge report is in `reports/`.
+The original CSV contents are unchanged; filenames follow `<pack-id>-run-<run-id>.csv`, with `-rerun` when the same pack reuses a run ID. The manifest ties each export to its test ID, pack, and outcome. The four segments of the first 5 Ah discharge are merged in `data/combined/5ah-14s2p-continuous.csv`, in discharge order, with source filenames and cumulative Ah/Wh on summary and end rows. `data/runs/5ah-14s2p-run-1.csv` is a separate, second 5 Ah discharge. The good 2.5 Ah pack also has two separate tests: `good-2.5-gen2-run-1.csv` and `good-2.5-gen2-run-1-rerun.csv`. Generated Markdown and SVG reports can be regenerated with `python3 analysis/report_run.py data/runs/<file>.csv -o reports/<report>.md`. Selected reports are in `reports/`.

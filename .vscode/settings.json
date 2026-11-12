@@ -1,0 +1,22 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-miktex",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$env:Path = $env:LOCALAPPDATA + '\\Programs\\MiKTeX\\miktex\\bin\\x64;' + $env:ProgramFiles + '\\Git\\usr\\bin;' + $env:Path; & latexmk -synctex=1 -interaction=nonstopmode -file-line-error -pdf '-outdir=%OUTDIR%' '%DOC%'; exit $LASTEXITCODE"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (MiKTeX + Git Perl)",
+      "tools": ["latexmk-miktex"]
+    }
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+"latex-workshop.view.pdf.viewer": "tab"
+}

@@ -1,6 +1,6 @@
 # Battery discharge report — good 2.5
 
-Source: `run-1 (3).csv` · Run ID: 1 · Archive: closed
+Source: `data/runs/good-2.5-gen2-run-1.csv` (original download: `run-1 (3).csv`) · Run ID: 1 · Archive: closed. This is the first test; the separate rerun is in `gen2-2.5ah-run-1-rerun-report.md`.
 Times are monotonic device microseconds; the export contains no wall-clock timestamp.
 
 ## Executive summary

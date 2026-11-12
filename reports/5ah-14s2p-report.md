@@ -1,6 +1,6 @@
-# 5 Ah 14S2P pack — continuous discharge report
+# 5 Ah 14S2P pack — first discharge report
 
-Source files, in discharge order: `run-51.csv`, `run-85.csv`, `run-93.csv`, `run-246.csv` from `~/Downloads`. The duplicate `run-51 (1).csv` was excluded; it is byte-for-byte identical to `run-51.csv`. The owner confirmed these four unique runs continued one discharge from full with no intervening charge.
+Source files in `data/runs/`, in discharge order: `5ah-14s2p-run-51.csv`, `5ah-14s2p-run-85.csv`, `5ah-14s2p-run-93.csv`, `5ah-14s2p-run-246.csv`. The duplicate original download `run-51 (1).csv` was excluded; it is byte-for-byte identical to the original `run-51.csv` export. The owner confirmed these four unique runs continued one discharge from full with no intervening charge. `5ah-14s2p-run-1.csv` is a separate second discharge and is not included in these totals.
 
 ## Result
 
@@ -30,4 +30,4 @@ Run 246 began with group voltages around 3.88–3.93 V, consistent with continua
 
 ## Combined archive
 
-`5ah-14s2p-continuous.csv` appends the four unique CSV exports in order, retaining all source fields and run IDs. It adds `segment`, `source_file`, and cumulative Ah/Wh columns on SUMMARY and END rows. Device timestamps reset between runs; row order, rather than `time_us`, gives the continuous discharge order.
+`data/combined/5ah-14s2p-continuous.csv` appends the four unique CSV exports in order, retaining all source fields and run IDs. It adds `segment`, `source_file`, and cumulative Ah/Wh columns on SUMMARY and END rows. Device timestamps reset between runs; row order, rather than `time_us`, gives the continuous discharge order.

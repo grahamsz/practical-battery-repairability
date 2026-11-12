@@ -1,8 +1,10 @@
 pack_id,run_id,filename,topology,sequence_note,outcome
-wayne-2.5,24,run-24.csv,14S1P,first completed cutoff,group 14 cutoff
-wayne-2.5,169,run-169.csv,14S1P,repeat completed cutoff,group 14 cutoff
-good-2.5-gen2,1,run-1-gen2.csv,14S1P,completed cutoff,group 5 cutoff
-5ah-14s2p,51,run-51.csv,14S2P,continuous discharge segment 1,INA mismatch fault
-5ah-14s2p,85,run-85.csv,14S2P,continuous discharge segment 2,EGO bus busy fault
-5ah-14s2p,93,run-93.csv,14S2P,continuous discharge segment 3,interrupted archive
-5ah-14s2p,246,run-246.csv,14S2P,continuous discharge segment 4,group 8 cutoff
+wayne-2.5,24,wayne-2.5-run-24.csv,14S1P,first completed cutoff,group 14 cutoff
+wayne-2.5,169,wayne-2.5-run-169.csv,14S1P,repeat completed cutoff,group 14 cutoff
+good-2.5-gen2,1,good-2.5-gen2-run-1.csv,14S1P,first completed test,group 5 cutoff
+5ah-14s2p,51,5ah-14s2p-run-51.csv,14S2P,continuous discharge segment 1,INA mismatch fault
+5ah-14s2p,85,5ah-14s2p-run-85.csv,14S2P,continuous discharge segment 2,EGO bus busy fault
+5ah-14s2p,93,5ah-14s2p-run-93.csv,14S2P,continuous discharge segment 3,interrupted archive
+5ah-14s2p,246,5ah-14s2p-run-246.csv,14S2P,continuous discharge segment 4,group 8 cutoff
+5ah-14s2p,1,5ah-14s2p-run-1.csv,14S2P,second discharge; separate from continuous segments,group 8 cutoff
+good-2.5-gen2,1,good-2.5-gen2-run-1-rerun.csv,14S1P,second completed test (rerun),group 5 cutoff

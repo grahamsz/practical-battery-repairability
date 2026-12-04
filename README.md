@@ -11,7 +11,7 @@ This repository contains the Battery Bench diagnostic firmware, reporting code, 
 - `data/combined/`: merged CSV archives for discharges spanning multiple runs.
 - `reports/`: selected generated reports.
 - `writeup/`: MLA practicum paper and bibliography.
-- `hardware/`: space for electronics and editable CAD sources.
+- `hardware/`: Fusion 360 CAD file, printable STLs and EasyEDA project export
 - `docs/`: existing firmware and CSV documentation.
 
 ## Build

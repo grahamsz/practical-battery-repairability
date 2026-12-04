@@ -51,11 +51,9 @@ I selected a 20~\(\Omega\), 300~W motor-braking resistor to dissipate the batter
 
 A key part of this design is to be able to switch the load off and on. This is accomplished with an IRL540N MOSFET acting as a switch (Figure~\ref{fig:load-switching}). This can support a continuous drain current of 36~A and a peak supply voltage of 100~V \autocite[1]{infineonIrl540ns}. With an \(R_{\mathrm{DS(on)}}\) of 0.053~\(\Omega\) \autocite[2]{infineonIrl540ns} and my peak current of 3~A, this device will dissipate 0.42~W, which is quite a reasonable load for a device without a heatsink.
 
-However, that assumes that the gate voltage is high enough to fully enhance the MOSFET.
+However, that assumes that the gate voltage is high enough to fully enhance the MOSFET. I selected an MCP1402 MOSFET driver \autocite{microchipMcp1402} which is designed to quickly saturate the gate and ensure the load flips on as quickly as possible. Pull-downs ensure that the load remains off while the microcontroller is powering up.
 
-I selected an MCP1402 MOSFET driver \autocite{microchipMcp1402}. Pull-downs ensure that the load remains off while the microcontroller is powering up.
-
-Finally, a large high-voltage Schottky diode is placed across the load to prevent back-EMF from damaging the circuit. In theory, the load resistor should have zero inductance, and this should be a nonissue, but it made sense to design that in.
+Finally, a large high-voltage Schottky diode is placed across the load to prevent back-EMF from damaging the circuit. In theory this shouldn't be necessary as the load should be purely resistive - but it made sense to design it in as a safeguard.
 
 \begin{figure}[htbp]
   \centering
@@ -99,11 +97,11 @@ I glued a DS18B20 sensor to the resistor heatsink to monitor its temperature. Th
 
 \subsection*{Design Improvements}
 
-Anyone picking up this project in the future should consider the following enhancements.
+Anyone picking up this project in the future should consider the following enhancements:
 
 \begin{itemize}
-  \item A hardware solution for shutting off at high temperatures. The present design is entirely reliant on the ESP32 to ensure safe operation. The DS18B20 and the EGO pack's temperature pin could be used to create a hardware solution to switch off the load if the ESP32 crashes.
-  \item The present design doesn't actually measure the energy being used to power the ESP32, even though this comes from the pack itself. A more accurate measurement would place the shunt resistor earlier in the circuit.
+  \item A hardware solution for shutting off at high temperatures -- The present design is entirely reliant on the ESP32 to ensure safe operation. The DS18B20 and the EGO pack's temperature pin could be used to create a hardware solution to switch off the load if the ESP32 crashes.
+  \item The existing design doesn't actually measure the energy being used to power the ESP32, even though this comes from the pack itself. A more accurate measurement would place the shunt resistor earlier in the circuit.
 \end{itemize}
 
 \subsection*{Software}
@@ -143,7 +141,7 @@ Since I selected an ESP32 dev board with a small display, the tester also provid
 
 
 \subsection*{Test Results}
-I tested four different EGO packs and, where possible, discharged them until the lowest-voltage group hit 3.0~V. This does leave energy in the packs, and I don't believe you can ever safely get the \enquote{faceplate} number of amp-hours even out of a brand-new pack.
+I tested four different EGO packs and, where possible, discharged them until the lowest-voltage group hit 3.0~V. This does leave energy in the packs, and I don't believe you can ever safely get the \enquote{faceplate} number of amp-hours, even out of a brand-new pack.
 
 \begin{itemize}
   \item \textbf{A three-year-old 2.5~Ah pack.} This still showed most of its original capacity (2.2~Ah), and under discharge, there was very little difference between the cells.
@@ -158,6 +156,6 @@ Given how time-consuming it is to disassemble and reassemble the pack, it makes 
 
 \subsection*{Rebuilding Packs}
 
-After receiving no response to my repeated requests for proper repair instructions, I followed Thrifty Tool Shed's YouTube video \href{https://www.youtube.com/watch?v=_oIyDsFbgKk}{\enquote{EGO 5Ah Gen2 Repair - Cells Replaced}}\nocite{egoGen2RepairVideo} for guidance on replacing the cells, but I won't go into detail about that here. The procedure involves disassembling the pack, breaking the welded connections to the existing cells, and using a spot welder to connect the new cells.
+After receiving no response to my repeated requests for proper repair instructions, I followed Thrifty Tool Shed's YouTube video \href{https://www.youtube.com/watch?v=_oIyDsFbgKk}{\enquote{EGO 5Ah Gen2 Repair - Cells Replaced}}\nocite{egoGen2RepairVideo} for guidance on replacing the cell. The procedure involves disassembling the pack, breaking the welded connections to the existing cells, and using a spot welder to connect the new cells.
 
 I consider myself fairly competent at this type of work, but it still took me over 2~hours to disassemble and rebuild a 28-cell, 5~Ah pack. It requires specialized tools, and it's particularly challenging because of the tight wiring, which exacerbates the risk of accidentally shorting the terminals.

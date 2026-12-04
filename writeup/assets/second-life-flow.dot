@@ -1,0 +1,44 @@
+// Render from writeup/assets with: dot -Tpdf second-life-flow.dot -o second-life-flow.pdf
+digraph SecondLife {
+  graph [rankdir=TB, bgcolor="white", pad=0.12, nodesep=0.8, ranksep="0.25 equally", splines=polyline, outputorder=edgesfirst];
+  node [fontname="Times New Roman,", fontsize=12, shape=plain];
+  edge [fontname="Times New Roman,", fontsize=11, color="#333333", arrowsize=0.65, penwidth=0.8, style=solid];
+
+  original5 [shape=box, style=dotted, width=2.65, height=2.55, fixedsize=true, margin="0.12,0.12", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD WIDTH="155" HEIGHT="100" FIXEDSIZE="TRUE"><IMG SRC="5ah battery.png" SCALE="TRUE"/></TD></TR>
+    <TR><TD><B>Original 5 Ah pack</B></TD></TR>
+    <TR><TD>28 cells; ~65% capacity</TD></TR></TABLE>>];
+  original2 [shape=box, style=dotted, width=2.65, height=2.55, fixedsize=true, margin="0.12,0.12", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD WIDTH="155" HEIGHT="100" FIXEDSIZE="TRUE"><IMG SRC="2ah battery.png" SCALE="TRUE"/></TD></TR>
+    <TR><TD><B>Original 2 Ah pack</B></TD></TR>
+    <TR><TD>14 cells; 0% capacity</TD></TR></TABLE>>];
+  fresh [shape=box, style=dotted, width=2.65, height=2.55, fixedsize=true, margin="0.12,0.12", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD WIDTH="155" HEIGHT="100" FIXEDSIZE="TRUE"><IMG SRC="Isometric 28-Cell Battery Pack.png" SCALE="TRUE"/></TD></TR>
+    <TR><TD><B>28 new cells</B></TD></TR></TABLE>>];
+  sort [shape=box, margin="0.18,0.12", label="Test and select\n28 original cells"];
+  rebuilt2 [shape=box, style=dotted, width=2.65, height=2.55, fixedsize=true, margin="0.12,0.12", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD WIDTH="155" HEIGHT="100" FIXEDSIZE="TRUE"><IMG SRC="2ah battery.png" SCALE="TRUE"/></TD></TR>
+    <TR><TD><B>Rebuilt 2 Ah pack</B></TD></TR>
+    <TR><TD>14 recovered cells<BR/>~97% original capacity</TD></TR>
+    <TR><TD><FONT POINT-SIZE="10">Housing and electronics retained</FONT></TD></TR></TABLE>>];
+  rebuilt5 [shape=box, style=dotted, width=2.65, height=2.55, fixedsize=true, margin="0.12,0.12", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD WIDTH="155" HEIGHT="100" FIXEDSIZE="TRUE"><IMG SRC="5ah battery.png" SCALE="TRUE"/></TD></TR>
+    <TR><TD><B>Rebuilt 5 Ah pack</B></TD></TR>
+    <TR><TD>28 new cells<BR/>Like-new performance</TD></TR>
+    <TR><TD><FONT POINT-SIZE="10">Housing and electronics retained</FONT></TD></TR></TABLE>>];
+  recycle [shape=box, style=dotted, width=2.65, height=2.55, fixedsize=true, margin="0.12,0.12", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD WIDTH="155" HEIGHT="100" FIXEDSIZE="TRUE"><IMG SRC="messy 28 cell pile.png" SCALE="TRUE"/></TD></TR>
+    <TR><TD><B>28 cells to recycling</B></TD></TR>
+    <TR><TD>14 from each original pack</TD></TR></TABLE>>];
+
+  { rank=same; original5; sort; rebuilt2; }
+  { rank=same; original2; recycle; }
+  { rank=same; fresh; rebuilt5; }
+  original5 -> sort [label="28 cells"];
+  sort -> rebuilt2 [label="Best 14 cells"];
+  sort -> recycle [label="Remaining 14 cells"];
+  original2 -> recycle [label="14 old cells"];
+  fresh -> rebuilt5 [label="28 cells", minlen=2];
+  original5 -> original2 -> fresh [style=invis, weight=100];
+  rebuilt2 -> recycle -> rebuilt5 [style=invis, weight=100];
+}

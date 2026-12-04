@@ -1,96 +1,29 @@
-\documentclass[12pt,letterpaper,headings=normal]{scrartcl}
-\usepackage[margin=1in]{geometry}
-\usepackage{newtxtext,newtxmath}
-\usepackage{setspace}
-\usepackage{csquotes}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage[automark,singlespacing=true]{scrlayer-scrpage}
-\usepackage[hidelinks]{hyperref}
-\usepackage[backend=biber,style=mla,autocite=inline]{biblatex}
-\addbibresource{references.bib}
-
-\doublespacing
-\setlength{\parindent}{0.25in}
-\setlength{\parskip}{0pt}
-% Keep the paper's MLA body format; use a restrained sans-serif hierarchy.
-\setkomafont{section}{\sffamily\bfseries\large}
-\setkomafont{subsection}{\sffamily\bfseries\normalsize}
-\setkomafont{pageheadfoot}{\normalfont\normalsize}
-\RedeclareSectionCommand[beforeskip=1.5\baselineskip,
-  afterskip=0.4\baselineskip]{section}
-\clearpairofpagestyles
-\ohead{\pagemark}
-\pagestyle{scrheadings}
-\hypersetup{
-  pdftitle={Practical Battery Repairability},
-  pdfauthor={Graham Stewart}
-}
+﻿\documentclass[12pt,letterpaper,headings=normal]{scrartcl}
+\input{preamble}
 
 \begin{document}
-\begin{titlepage}
-\thispagestyle{empty}
-\begin{singlespace}
-\raggedright
-\vspace*{1.0in}
-\includegraphics[width=1.65in]{assets/atlas-wordmark.png}\par
-\vspace{0.8in}
-{\sffamily\bfseries\fontsize{30}{35}\selectfont
-Practical Battery Repairability and Colorado’s Right to Repair Law \par}
-\vspace{0.3in}
-{\large Diagnosing and Repairing\\
-Digitally Managed Battery Packs\par}
-\vspace{0.4in}
-\rule{0.16\textwidth}{0.6pt}\par
-\vspace{0.3in}
-{\large Graham Stewart\par}
-\vfill
-{\sffamily\bfseries\small SOCIAL IMPACT PRACTICUM\par}
-\vspace{0.15in}
-Creative Technology Design MS\par
-\vspace{0.2in}
-\includegraphics[width=2.6in]{assets/cu-boulder-logo.png}\par
-\vspace{0.2in}
-Faculty supervisor: Wayne Setzer\par
-\vspace{0.2in}
-Fall 2026\par
-\end{singlespace}
-\end{titlepage}
+\input{title-page}
 
-\section*{Background}
-Lithium-ion batteries have revolutionized our world and now power everything from the smallest Oura smart ring to the largest SUV. Their combination of high capacity, high power output, and comparatively low cost has led to an explosion in their use.\par
-While lithium itself is plentiful in the Earth's crust, extracting it can have significant environmental costs, including high water use and pollution \autocite{tedesco2023Lithium}. Batteries also frequently contain nickel, manganese and cobalt in their electrodes. As the global demand for batteries has risen, so too has the mining of these raw materials.
-\par
-World mine production of lithium, excluding U.S. production, rose from approximately 6,100 metric tons in 1994 \autocite[97]{usgs1996Lithium} to an estimated 290,000 metric tons in 2025 \autocite[118]{usgs2026Minerals}.
-\par
-Each battery\footnote{Benjamin Franklin used the term \enquote{battery} for a group of cells, drawing an analogy with a battery of cannons \autocite{smithsonianFranklin}. The word ultimately derives from the Old French \emph{batre}, meaning \enquote{to beat} \autocite{harperBattery}.} is made up of one or more cells, each of which produces electricity through chemical reactions. The exact chemistry of each cell determines its voltage and rechargeability. The typical AA alkaline cell comes in at 1.5V, and the nature of the chemical reaction doesn't really permit it to be recharged. The lithium-ion chemistry yields a 3.7V cell, and these cells are packed together into batteries when a higher voltage is needed. All cellphones now run off a single 3.7V cell, tightly integrated into the device. At the other extreme, electric car platforms often connect hundreds of cells to create the voltage they need to operate efficiently.
-\par
-These larger batteries feature complex battery management systems (BMSs), which monitor the individual cells and account for differences in their performance. The BMS in a car might be able to work around individual failing cells, whereas the BMS in a cheaper battery might only shut the whole thing down when one cell becomes unsafe.
-\par
-Whether in a vape or a Volkswagen, all of these cells have a limited lifespan and all will eventually become e-waste. Recycling rates vary by product category and country, but the UN's \emph{Global E-waste Monitor 2024} estimates that only 22.3\% of the e-waste generated in 2022 was documented as formally collected and recycled \autocite[30]{balde2024Ewaste}. Boulder County's Hazardous Materials Management Facility accepts lithium-ion batteries for recycling and sends its batteries to Veolia for recycling\footnote{Shawn Thielke, Boulder County Hazardous Waste Specialist, confirmed the facility's use of Veolia in email correspondence with the author.} where they are ground down to obtain \enquote{black mass} before being processed with hydrometallurgy to recover metals for reuse \autocite{veoliaBatteryRecycling}.
-\par
-In the report's launch announcement, lead author Kees Bald\'e called for \enquote{more promotion of repair and reuse} to help tackle the growing problem \autocite{itu2024EwasteRelease}.
+\clearpage
+\input{sections/background}
 
+\clearpage
+\input{sections/project-and-contribution}
 
-\section*{Project and contribution}
-This project explores the repairability of power tool batteries. In particular, I've chosen to work on the EGO \enquote{Arc Lithium} platform because its battery packs have a moderately advanced internal management system, and some early work I found online suggested that I could interrogate the packs for the status of all the individual cells.
-\par
-While it's quite possible to take the pack apart and test the individual cells, this is especially time-consuming. As part of this project, I built a tool that can monitor the cells in the pack under load and help identify whether some are failing faster than others. I also plan to experiment with rebuilding those packs, investigate whether the battery management system has been designed to prevent that, and determine whether it's possible to recover usable cells from packs in which some of the other cells have failed.
-\par
-This project is also timely as Colorado House Bill HB24-1121 took effect on January 1, 2026, providing a far-reaching consumre right-to-repair for digital electronic equipment \autocite{colorado2024RightToRepair}. While this law specifically excludes "Power Tools", my position is that EGO's battery packs are eletronic devices in their own right and can be used in a variety of consumer devices like radios and fans. 
+\clearpage
+\input{sections/composition-and-recyclability}
 
-\section*{Methods and work completed}
+\clearpage
+\input{sections/methods-and-work-completed}
 
-Write about designing circuit, ordering the PCB, assembling the surface mount components.
+\clearpage
+\input{sections/a-better-way-forward}
 
-Development of the battery bench application.
+\clearpage
+\input{sections/conclusion}
 
-\section*{Findings and challenges}
-
-I've run multiple discharge tests on different battery packs and while I am able to identify the "bad" cells without opening the pack (and can confirm that by tearing it apart), i haven't yet found a pack that 
-
-\section*{Reflection and next steps}
-
+\clearpage
+\input{sections/ai-use-disclosure}
 
 \clearpage
 \printbibliography[title={Works Cited}]

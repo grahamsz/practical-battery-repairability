@@ -1,0 +1,1597 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="142.14359mm"
+   height="85.774246mm"
+   viewBox="0 0 142.14359 85.774246"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="load_switching.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0396254"
+     inkscape:cx="404.4726"
+     inkscape:cy="473.72832"
+     inkscape:window-width="5120"
+     inkscape:window-height="1369"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(2.1166668,-23.266168)">
+    <g
+       c_partid="netport"
+       id="g115"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="e915d4dcdfed5bbf-e11"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 790,-565 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path113" />
+      </g>
+      <g
+         id="g114"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="799.9999999999999 -565.0000000000001 809.9999999999999 -560.0000000000001 829.9999999999999 -560.0000000000001 829.9999999999999 -570.0000000000001 809.9999999999999 -570.0000000000001 799.9999999999999 -565.0000000000001"
+           id="e915d4dcdfed5bbf-e25" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="be07ddfdd81eb922"
+         c_partid="part_attr"
+         x="835"
+         y="-565"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="835"
+           dx="0"
+           dy="4"
+           id="tspan114">LOAD-</tspan></text>
+    </g>
+    <g
+       c_partid="netport"
+       id="g121"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="3c31b2e3e510ade1-e11"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="M 650,-670 H 640"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path119" />
+      </g>
+      <g
+         id="g120"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="640.0000000000001 -669.9999999999999 630.0000000000001 -674.9999999999999 610.0000000000001 -674.9999999999999 610.0000000000001 -664.9999999999999 630.0000000000001 -664.9999999999999 640.0000000000001 -669.9999999999999"
+           id="3c31b2e3e510ade1-e25" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="9367f5e90e76e7de"
+         c_partid="part_attr"
+         x="605"
+         y="-670"
+         text-anchor="end"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="605"
+           dx="0"
+           dy="4"
+           id="tspan120">LOAD+</tspan></text>
+    </g>
+    <g
+       c_partid="netport"
+       id="g127"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="98a257f5642d9ff5-e11"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="M 385,-635 H 375"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path125" />
+      </g>
+      <g
+         id="g126"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="374.9999999999999 -635 364.9999999999999 -640 344.9999999999999 -640 344.9999999999999 -630 364.9999999999999 -630 374.9999999999999 -635"
+           id="98a257f5642d9ff5-e25" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="0b08d9e6fb104428"
+         c_partid="part_attr"
+         x="340"
+         y="-635"
+         text-anchor="end"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="340"
+           dx="0"
+           dy="4"
+           id="tspan126">GPIO4</tspan></text>
+    </g>
+    <g
+       c_partid="netflag"
+       id="g130"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)">
+      <g
+         id="7f85e344ceb26329-e11"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 390,-760 v -5"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path127" />
+      </g>
+      <g
+         id="g128"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="385 -770 395 -770"
+           id="7f85e344ceb26329-e23" />
+      </g>
+      <g
+         id="g129"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="390 -770 390 -765"
+           id="7f85e344ceb26329-e24" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="871a572e78bfc0f8"
+         c_partid="part_attr"
+         x="390"
+         y="-775"
+         text-anchor="middle"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="390"
+           dx="0"
+           dy="4"
+           id="tspan129">+5V</tspan></text>
+    </g>
+    <g
+       c_partid="part"
+       id="g162"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="f121ec619603e7cf-e3"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 445,-635 v 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path160" />
+      </g>
+      <g
+         id="f121ec619603e7cf-e7"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 445,-595 v -10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path161" />
+      </g>
+      <g
+         id="g161"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <rect
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           width="8"
+           height="20"
+           x="441"
+           y="-625"
+           rx="0"
+           ry="0"
+           id="f121ec619603e7cf-e11" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="3ff30175704fe9bd"
+         c_partid="part_attr"
+         x="455"
+         y="-615"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="455"
+           dx="0"
+           dy="0"
+           id="tspan161">R_LEN</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="4faea2db211ee601"
+         c_partid="part_attr"
+         x="455"
+         y="-605"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="455"
+           dx="0"
+           dy="0"
+           id="tspan162">10kΩ</tspan></text>
+    </g>
+    <g
+       c_partid="part"
+       id="g318"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="9eb9ee1b29bad517-e3"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 555,-515 v -10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path305" />
+      </g>
+      <g
+         id="9eb9ee1b29bad517-e7"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 525,-535 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path306" />
+      </g>
+      <g
+         id="9eb9ee1b29bad517-e11"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 555,-555 v 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path307" />
+      </g>
+      <g
+         id="g307"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="568.9999999999999 -537 566.9999999999999 -537 562.9999999999999 -537 560.9999999999999 -537"
+           id="9eb9ee1b29bad517-e15" />
+      </g>
+      <g
+         id="g308"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="534.9999999999999 -535 542.9999999999999 -535"
+           id="9eb9ee1b29bad517-e16" />
+      </g>
+      <g
+         id="g309"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -526 544.9999999999999 -530"
+           id="9eb9ee1b29bad517-e17" />
+      </g>
+      <g
+         id="g310"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -533 544.9999999999999 -537"
+           id="9eb9ee1b29bad517-e18" />
+      </g>
+      <g
+         id="g311"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -544 544.9999999999999 -540"
+           id="9eb9ee1b29bad517-e19" />
+      </g>
+      <g
+         id="g312"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="542.9999999999999 -544 542.9999999999999 -526"
+           id="9eb9ee1b29bad517-e20" />
+      </g>
+      <g
+         id="g313"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="554.9999999999999 -528 544.9999999999999 -528"
+           id="9eb9ee1b29bad517-e21" />
+      </g>
+      <g
+         id="g314"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -535 554.9999999999999 -535 554.9999999999999 -525 564.9999999999999 -525 564.9999999999999 -532"
+           id="9eb9ee1b29bad517-e22" />
+      </g>
+      <g
+         id="g315"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -542 554.9999999999999 -542 554.9999999999999 -545 564.9999999999999 -545 564.9999999999999 -537"
+           id="9eb9ee1b29bad517-e23" />
+      </g>
+      <g
+         id="g316"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="564.9999999999999 -537 561.9999999999999 -532 567.9999999999999 -532 564.9999999999999 -537"
+           id="9eb9ee1b29bad517-e24" />
+      </g>
+      <g
+         id="g317"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -535 550.9999999999999 -533 550.9999999999999 -537 544.9999999999999 -535"
+           id="9eb9ee1b29bad517-e25" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="942a41ffc3568859"
+         c_partid="part_attr"
+         x="575"
+         y="-538"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="575"
+           dx="0"
+           dy="0"
+           id="tspan317">Q2</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="f1b5e8b7bbf52433"
+         c_partid="part_attr"
+         x="575"
+         y="-530"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="575"
+           dx="0"
+           dy="0"
+           id="tspan318">IRL540NSTRLPBF</tspan></text>
+    </g>
+    <g
+       c_partid="part"
+       id="g330"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="g319"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <rect
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           width="33"
+           height="62"
+           x="505"
+           y="-665"
+           rx="0"
+           ry="0"
+           id="d8f2ae7fca418119-e3" />
+      </g>
+      <g
+         id="d8f2ae7fca418119-e4"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 495,-655 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path319" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="7a76af64ba9d4325"
+           c_partid="part_attr"
+           x="508.70001"
+           y="-649.08502"
+           text-anchor="start"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="508.70001"
+             dx="0"
+             dy="0"
+             id="tspan319">GND</tspan></text>
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="43e0e31e7c9e01cf"
+           c_partid="part_attr"
+           x="504.5"
+           y="-654.08502"
+           text-anchor="end"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="504.5"
+             dx="0"
+             dy="0"
+             id="tspan320">1</tspan></text>
+      </g>
+      <g
+         id="d8f2ae7fca418119-e8"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 495,-645 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path320" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="c1d65bb695385cd5"
+           c_partid="part_attr"
+           x="508.70001"
+           y="-639.08502"
+           text-anchor="start"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="508.70001"
+             dx="0"
+             dy="0"
+             id="tspan321">VDD</tspan></text>
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="68c13c63d38a1752"
+           c_partid="part_attr"
+           x="504.5"
+           y="-644.08502"
+           text-anchor="end"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="504.5"
+             dx="0"
+             dy="0"
+             id="tspan322">2</tspan></text>
+      </g>
+      <g
+         id="d8f2ae7fca418119-e12"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 495,-635 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path322" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="4a91aa9f4c7cf95b"
+           c_partid="part_attr"
+           x="508.70001"
+           y="-629.08502"
+           text-anchor="start"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="508.70001"
+             dx="0"
+             dy="0"
+             id="tspan323">IN</tspan></text>
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="ee8fbf75700a81a2"
+           c_partid="part_attr"
+           x="504.5"
+           y="-634.08502"
+           text-anchor="end"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="504.5"
+             dx="0"
+             dy="0"
+             id="tspan324">3</tspan></text>
+      </g>
+      <g
+         id="d8f2ae7fca418119-e16"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 495,-625 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path324" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="c9854ac100613cf4"
+           c_partid="part_attr"
+           x="508.70001"
+           y="-619.08502"
+           text-anchor="start"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="508.70001"
+             dx="0"
+             dy="0"
+             id="tspan325">GND</tspan></text>
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="bbff974ab128806d"
+           c_partid="part_attr"
+           x="504.5"
+           y="-624.08502"
+           text-anchor="end"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="504.5"
+             dx="0"
+             dy="0"
+             id="tspan326">4</tspan></text>
+      </g>
+      <g
+         id="d8f2ae7fca418119-e20"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 495,-615 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path326" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="41aaf7a5d21abf48"
+           c_partid="part_attr"
+           x="508.70001"
+           y="-609.08502"
+           text-anchor="start"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="508.70001"
+             dx="0"
+             dy="0"
+             id="tspan327">OUT</tspan></text>
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="15550d196d3b9e4b"
+           c_partid="part_attr"
+           x="504.5"
+           y="-614.08502"
+           text-anchor="end"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="504.5"
+             dx="0"
+             dy="0"
+             id="tspan328">5</tspan></text>
+      </g>
+      <g
+         id="g328"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <circle
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           r="1.5"
+           cx="508"
+           cy="-662"
+           id="d8f2ae7fca418119-e24" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="32fda8d514c47940"
+         c_partid="part_attr"
+         x="505"
+         y="-665"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="505"
+           dx="0"
+           dy="0"
+           id="tspan329">U2</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="090770ba8c5f2801"
+         c_partid="part_attr"
+         x="505"
+         y="-590"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="505"
+           dx="0"
+           dy="0"
+           id="tspan330">MCP1402T-E/OT</tspan></text>
+    </g>
+    <g
+       c_partid="netflag"
+       id="g335"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)">
+      <g
+         id="5d00acf1169f3b0b-e15"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 430,-760 v -10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path330" />
+      </g>
+      <g
+         id="g331"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="439.9999999999999 -770.0000000000001 419.9999999999999 -770.0000000000001"
+           id="5d00acf1169f3b0b-e41" />
+      </g>
+      <g
+         id="g332"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="430.9999999999999 -779.0000000000001 428.9999999999999 -779.0000000000001"
+           id="5d00acf1169f3b0b-e42" />
+      </g>
+      <g
+         id="g333"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="433.9999999999999 -776.0000000000001 425.9999999999999 -776.0000000000001"
+           id="5d00acf1169f3b0b-e43" />
+      </g>
+      <g
+         id="g334"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="436.9999999999999 -773.0000000000001 422.9999999999999 -773.0000000000001"
+           id="5d00acf1169f3b0b-e44" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="5815a7a17893d1ba"
+         c_partid="part_attr"
+         x="430"
+         y="-785"
+         text-anchor="middle"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="430"
+           dx="0"
+           dy="4"
+           id="tspan334">GND</tspan></text>
+    </g>
+    <g
+       c_partid="netflag"
+       id="g340"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="73e82969eca95386-e15"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 555,-475 v 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path335" />
+      </g>
+      <g
+         id="g336"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="544.9999999999999 -465 564.9999999999999 -465"
+           id="73e82969eca95386-e41" />
+      </g>
+      <g
+         id="g337"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="553.9999999999999 -456 555.9999999999999 -456"
+           id="73e82969eca95386-e42" />
+      </g>
+      <g
+         id="g338"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="550.9999999999999 -459 558.9999999999999 -459"
+           id="73e82969eca95386-e43" />
+      </g>
+      <g
+         id="g339"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="547.9999999999999 -462 561.9999999999999 -462"
+           id="73e82969eca95386-e44" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="7b90abda403d9024"
+         c_partid="part_attr"
+         x="555"
+         y="-450"
+         text-anchor="middle"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="555"
+           dx="0"
+           dy="4"
+           id="tspan339">GND</tspan></text>
+    </g>
+    <g
+       c_partid="netflag"
+       id="g345"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="d668b218a51db2f4-e15"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 445,-595 v 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path340" />
+      </g>
+      <g
+         id="g341"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="434.9999999999999 -585 454.9999999999999 -585"
+           id="d668b218a51db2f4-e41" />
+      </g>
+      <g
+         id="g342"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="443.9999999999999 -576 445.9999999999999 -576"
+           id="d668b218a51db2f4-e42" />
+      </g>
+      <g
+         id="g343"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="440.9999999999999 -579 448.9999999999999 -579"
+           id="d668b218a51db2f4-e43" />
+      </g>
+      <g
+         id="g344"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="437.9999999999999 -582 451.9999999999999 -582"
+           id="d668b218a51db2f4-e44" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="fd1703ba6d48e634"
+         c_partid="part_attr"
+         x="445"
+         y="-570"
+         text-anchor="middle"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="445"
+           dx="0"
+           dy="4"
+           id="tspan344">GND</tspan></text>
+    </g>
+    <polyline
+       points="444.9999999999999 -635 494.9999999999999 -635"
+       id="b8e48a266174ef2a"
+       data-group-id="e04776ee3944a75a"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="444.9999999999999 -635 384.9999999999999 -635"
+       id="d218e93ade93848b"
+       data-group-id="e04776ee3944a75a"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <circle
+       style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       r="0.33072916"
+       cx="31.23209"
+       cy="59.427227"
+       id="60559dac36a1bae4" />
+    <polyline
+       points="430 -655 494.9999999999999 -655"
+       id="6e453a9f29ba786a"
+       data-group-id="066456762bdf99e9"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="430 -655 430 -695"
+       id="82d990c6d3e4d36b"
+       data-group-id="066456762bdf99e9"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="425 -695 430 -695"
+       id="f730058f5090cf1d"
+       data-group-id="066456762bdf99e9"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)" />
+    <polyline
+       points="430 -740 430 -695"
+       id="e2cfba2b01005011"
+       data-group-id="066456762bdf99e9"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)" />
+    <polyline
+       points="430 -740 430 -760"
+       id="5fc340abf558dcc2"
+       data-group-id="066456762bdf99e9"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)" />
+    <circle
+       style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       r="0.33072916"
+       cx="27.26334"
+       cy="47.785564"
+       id="30f646a71b413178" />
+    <polyline
+       points="390 -645 494.9999999999999 -645"
+       id="2e440f8e79d9fa30"
+       data-group-id="887f5959af8315f4"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="390 -645 390 -695"
+       id="a5eaaa093c891403"
+       data-group-id="887f5959af8315f4"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="390 -695 395 -695"
+       id="02acff8dfeaed89a"
+       data-group-id="887f5959af8315f4"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)" />
+    <polyline
+       points="390 -740 390 -695"
+       id="b8456b27d73ff6d9"
+       data-group-id="887f5959af8315f4"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)" />
+    <polyline
+       points="390 -740 390 -760"
+       id="155c5bb264d1b9c3"
+       data-group-id="887f5959af8315f4"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)" />
+    <circle
+       style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       r="0.33072916"
+       cx="16.680006"
+       cy="47.785564"
+       id="e1da2311e1f6cb52" />
+    <polyline
+       points="474.9999999999999 -595 444.9999999999999 -595"
+       id="09fd6fb18ec1cff0"
+       data-group-id="c99ba086eecefb35"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="474.9999999999999 -625 474.9999999999999 -595"
+       id="c94e13ad976d2b57"
+       data-group-id="c99ba086eecefb35"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="494.9999999999999 -625 474.9999999999999 -625"
+       id="316a302b18320177"
+       data-group-id="c99ba086eecefb35"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <circle
+       style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       r="0.33072916"
+       cx="31.23209"
+       cy="70.010559"
+       id="9609dfb1200a1227" />
+    <polyline
+       points="554.9999999999999 -555 554.9999999999999 -565"
+       id="c5a7b6117ad0f866"
+       data-group-id="ccdc656bca8045a1"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="554.9999999999999 -565 670 -565"
+       id="45b5bc0d8577cae2"
+       data-group-id="ccdc656bca8045a1"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="670 -565 670 -600"
+       id="0ee577f6ec131dc6"
+       data-group-id="ccdc656bca8045a1"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="670 -565 790 -564.9999999999999"
+       id="a910e0daa5d84804"
+       data-group-id="ccdc656bca8045a1"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <circle
+       style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       r="0.33072916"
+       cx="90.763336"
+       cy="77.948059"
+       id="ae75553b009fd844" />
+    <polyline
+       points="554.9999999999999 -485 554.9999999999999 -515"
+       id="62ea7ec1258860b5"
+       data-group-id="d9aede5bb801646c"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="489.9999999999999 -485 554.9999999999999 -485"
+       id="587e36035b65f7cd"
+       data-group-id="d9aede5bb801646c"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="489.9999999999999 -495 489.9999999999999 -485"
+       id="349571c11691a56a"
+       data-group-id="d9aede5bb801646c"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="554.9999999999999 -485 554.9999999999999 -475"
+       id="2b445edf2be5adcd"
+       data-group-id="d9aede5bb801646c"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <circle
+       style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       r="0.33072916"
+       cx="60.336258"
+       cy="99.114723"
+       id="722234acb57de960" />
+    <g
+       c_partid="part"
+       id="g352"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="8244382e01bf3440-e3"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 490,-585 v 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path350" />
+      </g>
+      <g
+         id="8244382e01bf3440-e7"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 490,-545 v -10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path351" />
+      </g>
+      <g
+         id="g351"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <rect
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           width="8"
+           height="20"
+           x="486"
+           y="-575"
+           rx="0"
+           ry="0"
+           id="8244382e01bf3440-e11" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="823eabc645331638"
+         c_partid="part_attr"
+         x="500"
+         y="-565"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="500"
+           dx="0"
+           dy="0"
+           id="tspan351">R_GATE</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="b285eddcd75942d3"
+         c_partid="part_attr"
+         x="500"
+         y="-555"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="500"
+           dx="0"
+           dy="0"
+           id="tspan352">100Ω</tspan></text>
+    </g>
+    <polyline
+       points="494.9999999999999 -585 490 -585"
+       id="7f2a4eccd75cd19d"
+       data-group-id="a42818f02421a55b"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="494.9999999999999 -615 494.9999999999999 -585"
+       id="1a17f4bff5c03a01"
+       data-group-id="a42818f02421a55b"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="490 -535 524.9999999999999 -535"
+       id="fa0dfbf5e198f3aa"
+       data-group-id="75089a1c5cbf2982"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <polyline
+       points="490 -545 490 -535"
+       id="609270337a710f82"
+       data-group-id="75089a1c5cbf2982"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+    <g
+       c_partid="part"
+       id="g354"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="48a19601968e7599-e3"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 490,-535 v 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path352" />
+        <circle
+           style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round"
+           r="1.25"
+           cx="490"
+           cy="-535"
+           id="22e1bac2583b1c4e" />
+      </g>
+      <g
+         id="48a19601968e7599-e7"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 490,-495 v -10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path353" />
+      </g>
+      <g
+         id="g353"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <rect
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           width="8"
+           height="20"
+           x="486"
+           y="-525"
+           rx="0"
+           ry="0"
+           id="48a19601968e7599-e11" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="56721702b57def8b"
+         c_partid="part_attr"
+         x="500"
+         y="-515"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="500"
+           dx="0"
+           dy="0"
+           id="tspan353">R_GPD</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="b52565bf5b4a2fbd"
+         c_partid="part_attr"
+         x="500"
+         y="-505"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="500"
+           dx="0"
+           dy="0"
+           id="tspan354">100kΩ</tspan></text>
+    </g>
+    <g
+       c_partid="part"
+       id="g362"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)">
+      <g
+         id="g355"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <rect
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           width="60"
+           height="30"
+           x="620"
+           y="-650"
+           rx="0"
+           ry="0"
+           id="3b421038af7a1c56-e3" />
+      </g>
+      <g
+         id="3b421038af7a1c56-e4"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 670,-600 v -20"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path355" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="fe8e4866b4695d27"
+           c_partid="part_attr"
+           x="669"
+           y="-613.08502"
+           text-anchor="end"
+           transform="rotate(-90,669,-613.08502)"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="669"
+             dx="0"
+             dy="0"
+             id="tspan355">3</tspan></text>
+      </g>
+      <g
+         id="3b421038af7a1c56-e8"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 650,-670 v 20"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path356" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="ee8a1869e623dd33"
+           c_partid="part_attr"
+           x="649"
+           y="-653.08502"
+           text-anchor="start"
+           transform="rotate(-90,649,-653.08502)"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="649"
+             dx="0"
+             dy="0"
+             id="tspan356">2</tspan></text>
+      </g>
+      <g
+         id="g356"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="660 -633 650 -643 640 -633 660 -633"
+           id="3b421038af7a1c56-e12" />
+      </g>
+      <g
+         id="g357"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="658 -645 660 -645 660 -643 640 -643 640 -641 642 -641"
+           id="3b421038af7a1c56-e13" />
+      </g>
+      <g
+         id="3b421038af7a1c56-e14"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 630,-600 v -20"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path357" />
+        <circle
+           style="vector-effect:none;stroke:#999999;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           r="1"
+           cx="630"
+           cy="-600"
+           id="ee67c2ec84a235f2" />
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="381047eaf1fab94a"
+           c_partid="part_attr"
+           x="633"
+           y="-623.08502"
+           text-anchor="start"
+           transform="rotate(-90,633,-623.08502)"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="633"
+             dx="0"
+             dy="0"
+             id="tspan357">nc</tspan></text>
+        <text
+           style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000000;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+           id="ff8a8706f1b61849"
+           c_partid="part_attr"
+           x="629"
+           y="-613.08502"
+           text-anchor="end"
+           transform="rotate(-90,629,-613.08502)"
+           dominant-baseline="ideographic"><tspan
+             xml:space="preserve"
+             x="629"
+             dx="0"
+             dy="0"
+             id="tspan358">1</tspan></text>
+      </g>
+      <g
+         id="g358"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="660 -623 650 -623"
+           id="3b421038af7a1c56-e18" />
+      </g>
+      <g
+         id="g359"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="650 -623 650 -633"
+           id="3b421038af7a1c56-e19" />
+      </g>
+      <g
+         id="g360"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="650 -650 650 -643"
+           id="3b421038af7a1c56-e20" />
+      </g>
+      <g
+         id="g361"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="660 -623 670 -623 670 -620"
+           id="3b421038af7a1c56-e21" />
+      </g>
+      <path
+         style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+         d="m 651,-623 a 1.0000002,1.0000002 0 1 0 0,0.002"
+         id="3b421038af7a1c56-e22" />
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="ec9acfb7c3c304fc"
+         c_partid="part_attr"
+         x="690"
+         y="-638"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="690"
+           dx="0"
+           dy="0"
+           id="tspan361">D1</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="23e7b81f71dd2603"
+         c_partid="part_attr"
+         x="690"
+         y="-630"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="690"
+           dx="0"
+           dy="0"
+           id="tspan362">STPS5H100B-TR</tspan></text>
+    </g>
+    <g
+       c_partid="part"
+       id="g372"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)">
+      <g
+         id="g368"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="408 -740 400 -740"
+           id="adf03d99dd832751-e3" />
+      </g>
+      <g
+         id="adf03d99dd832751-e4"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="M 430,-740 H 420"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path368" />
+        <circle
+           style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round"
+           r="1.25"
+           cx="430"
+           cy="-740"
+           id="f493be1b1656f875" />
+      </g>
+      <g
+         id="g369"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="412 -748 412 -732"
+           id="adf03d99dd832751-e8" />
+      </g>
+      <g
+         id="g370"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="420 -740 412 -740"
+           id="adf03d99dd832751-e9" />
+      </g>
+      <g
+         id="adf03d99dd832751-e10"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 390,-740 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path370" />
+        <circle
+           style="vector-effect:none;fill:#cc0000;stroke:#cc0000;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round"
+           r="1.25"
+           cx="390"
+           cy="-740"
+           id="2c7a6b4d114c8c84" />
+      </g>
+      <g
+         id="g371"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="408 -732 408 -748"
+           id="adf03d99dd832751-e14" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="b99426acb7d88389"
+         c_partid="part_attr"
+         x="400"
+         y="-750"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="400"
+           dx="0"
+           dy="0"
+           id="tspan371">C_DRV</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="3daa621ee7a2a712"
+         c_partid="part_attr"
+         x="400"
+         y="-720"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="400"
+           dx="0"
+           dy="0"
+           id="tspan372">100nF</tspan></text>
+    </g>
+    <g
+       c_partid="part"
+       id="g377"
+       style="fill:#fffcf8;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,231.671)">
+      <g
+         id="g373"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="408 -703 408 -687"
+           id="1b765c46ce1dc3ac-e3" />
+      </g>
+      <g
+         id="g374"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="412 -703 412 -687"
+           id="1b765c46ce1dc3ac-e4" />
+      </g>
+      <g
+         id="1b765c46ce1dc3ac-e5"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="m 395,-695 h 10"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path374" />
+      </g>
+      <g
+         id="1b765c46ce1dc3ac-e9"
+         c_partid="part_pin"
+         noconnect="0"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <path
+           d="M 425,-695 H 415"
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
+           class="pin-bar"
+           id="path375" />
+      </g>
+      <g
+         id="g375"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="405 -695 408 -695"
+           id="1b765c46ce1dc3ac-e13" />
+      </g>
+      <g
+         id="g376"
+         style="stroke-linecap:round;stroke-linejoin:round">
+        <polyline
+           style="vector-effect:none;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+           points="412 -695 415 -695"
+           id="1b765c46ce1dc3ac-e14" />
+      </g>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:5.91148px;font-family:Arial;fill:#000080;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="dc15fdf7577bd9a0"
+         c_partid="part_attr"
+         x="405"
+         y="-705"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="405"
+           dx="0"
+           dy="0"
+           id="tspan376">C_DRV_B</tspan></text>
+      <text
+         style="font-style:normal;font-weight:normal;font-size:7.0062px;font-family:Arial;fill:#0000ff;stroke:none;stroke-linecap:round;stroke-linejoin:round"
+         id="2138c05edcd3465b"
+         c_partid="part_attr"
+         x="405"
+         y="-675"
+         text-anchor="start"
+         dominant-baseline="ideographic"><tspan
+           xml:space="preserve"
+           x="405"
+           dx="0"
+           dy="0"
+           id="tspan377">1uF</tspan></text>
+    </g>
+    <polyline
+       points="650 -670 650 -670"
+       id="124d6b5ab839bd3a"
+       data-group-id="dff147406e895893"
+       c_partid="wire"
+       style="vector-effect:none;fill:#fffcf8;stroke:#1a1a1a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       transform="matrix(0.26458333,0,0,0.26458333,-86.507492,227.43764)" />
+  </g>
+</svg>

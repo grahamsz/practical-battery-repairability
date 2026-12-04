@@ -1,0 +1,163 @@
+﻿% !TeX root = ../main.tex
+\section*{Methods and work completed}
+
+I built a tool that discharges an EGO battery through a high-power resistor while monitoring the individual cell voltages over the pack's data pin. The 56~V pack has four terminals for power, ground, data, and a thermistor. The data terminal carries messages in both directions using EGO's proprietary protocol. The thermistor lets simpler tools shut down if the pack overheats.
+
+I chose an ESP32-S3 so I could monitor the discharge over Wi-Fi and avoid exposing my laptop's USB port to a wiring mistake on the high-voltage side.
+
+During early breadboard testing, I realized the wiring was unsuitable for the 2--3~A it would carry during normal discharge. After an accidental short circuit vaporized part of the wiring, I designed a printed circuit board, had it fabricated in China, and soldered the surface-mount components myself.
+
+\subsection*{EGO Data Interface}
+
+The EgoBatterySnifferFirmware project helped me understand the EGO data protocol \autocite{llavalleEgoBatterySnifferFirmware}. I used a bidirectional MOSFET level shifter to connect the pack and the ESP32-S3 through a single data pin (Figure~\ref{fig:ego-level-shifter}). A 10~k$\Omega$ resistor pulls the ESP32 side to 3.3~V, and a 1~k$\Omega$ resistor pulls the battery side to 5~V.
+
+\noindent
+\begin{minipage}[c]{0.52\linewidth}
+  I used the ESP32-S3's Remote Control Transceiver (RMT) to generate and measure pulses in hardware \autocite{espressifRmtEsp32s3}. The receiver listens for the pack's handshake. To send a command, the firmware waits until the line has been idle high for at least 1.5~ms, pauses reception, and sends low pulses using open-drain output. When the command ends, it releases the line and resumes listening.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}
+  \centering
+  % Vector PDF exported from assets/level_convert.svg.
+  \includegraphics[width=\linewidth]{assets/level_convert.pdf}
+  \captionof{figure}{EGO data level shifter.}
+  \label{fig:ego-level-shifter}
+\end{minipage}\par
+
+\subsection*{Power}
+
+It seemed elegant to power the device from the battery under test. Normally, you can step down one DC voltage to another using a linear regulator. However, that doesn't really work when you need to get from 56~V to 5~V because a linear regulator would dissipate a lot of heat.
+
+The EGO battery itself dodges this issue by directly powering its circuitry from a single one of the 14 cells, but I really didn't have the same option here, as I didn't want to open the pack.
+
+Instead, I used a buck converter that can step that voltage down more efficiently. It's based on the LM5164 datasheet's reference design (Figure~\ref{fig:buck-converter}) \autocite[16]{tiLm5164}.
+
+The circuit also needs 3.3~V, but this actually comes from the linear regulator on the ESP32 dev board, which steps down the 5~V supply I created. I also included a 5~A fuse as an additional safeguard against short circuits.
+
+\begin{figure}[htbp]
+  \centering
+  % Vector PDF exported from assets/buck.svg.
+  \includegraphics[width=\linewidth]{assets/buck.pdf}
+  \caption{LM5164 buck converter for the 5~V supply.}
+  \label{fig:buck-converter}
+\end{figure}
+
+
+
+\subsection*{Load Resistor}
+
+I selected a 20~\(\Omega\), 300~W motor-braking resistor to dissipate the battery's electrical energy as heat. This was a little larger than I needed, but it's also not rated for continuous operation, so this seemed like a good trade-off. At 56~V, it discharges the pack at about 2.8~A.
+
+\subsection*{Load Switching}
+
+A key part of this design is to be able to switch the load off and on. This is accomplished with an IRL540N MOSFET acting as a switch (Figure~\ref{fig:load-switching}). This can support a continuous drain current of 36~A and a peak supply voltage of 100~V \autocite[1]{infineonIrl540ns}. With an \(R_{\mathrm{DS(on)}}\) of 0.053~\(\Omega\) \autocite[2]{infineonIrl540ns} and my peak current of 3~A, this device will dissipate 0.42~W, which is quite a reasonable load for a device without a heatsink.
+
+However, that assumes that the gate voltage is high enough to fully enhance the MOSFET.
+
+I selected an MCP1402 MOSFET driver \autocite{microchipMcp1402}. Pull-downs ensure that the load remains off while the microcontroller is powering up.
+
+Finally, a large high-voltage Schottky diode is placed across the load to prevent back-EMF from damaging the circuit. In theory, the load resistor should have zero inductance, and this should be a nonissue, but it made sense to design that in.
+
+\begin{figure}[htbp]
+  \centering
+  % Vector PDF exported from assets/load_switching.svg.
+  \includegraphics[width=0.85\linewidth]{assets/load_switching.pdf}
+  \caption{Load-switching circuit.}
+  \label{fig:load-switching}
+\end{figure}
+
+\subsection*{Power Monitoring}
+
+To monitor the power being drawn from the pack, I selected an INA228 power monitor \autocite{tiIna228}. This device measures how much voltage is dropped across a 10~m\(\Omega\) shunt resistor and uses that to report accurate power drain.
+
+Because of supply-chain issues, I had to build the board with the slightly less accurate INA238, but the operation is effectively the same \autocite{tiIna238}. The circuit here is based on the INA228 datasheet's reference design (Figure~\ref{fig:power-monitor}) \autocite[35]{tiIna228}.
+
+\begin{figure}[htbp]
+  \centering
+  % Vector PDF exported from assets/ina228.svg.
+  \includegraphics[width=\linewidth]{assets/ina228.pdf}
+  \caption{Power-monitor circuit as designed for the INA228.}
+  \label{fig:power-monitor}
+\end{figure}
+
+\newpage
+\subsection*{PCB Design}
+
+The PCB was laid out in the EasyEDA software and fabricated by JLCPCB in China. I took care to use short, fat traces for all the high-power circuits. I then applied solder paste by hand, placed the components, and soldered them on a hot plate (Figure~\ref{fig:tester-pcb}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{assets/pcb.jpg}
+  \caption{Assembled battery tester PCB.}
+  \label{fig:tester-pcb}
+\end{figure}
+
+\subsection*{Temperature Monitoring}
+
+The EGO battery packs themselves report two different temperatures through their data pin, and there's also temperature monitoring in the INA228 IC. However, I quickly realized that even though the 300~W resistor has a large aluminium heatsink, it gets very hot under the high loads used in this project.
+
+I glued a DS18B20 sensor to the resistor heatsink to monitor its temperature. The tester turns off the load at 80~\(^{\circ}\mathrm{C}\) and allows the resistor to cool to 65~\(^{\circ}\mathrm{C}\) before resuming testing.
+
+\subsection*{Design Improvements}
+
+Anyone picking up this project in the future should consider the following enhancements.
+
+\begin{itemize}
+  \item A hardware solution for shutting off at high temperatures. The present design is entirely reliant on the ESP32 to ensure safe operation. The DS18B20 and the EGO pack's temperature pin could be used to create a hardware solution to switch off the load if the ESP32 crashes.
+  \item The present design doesn't actually measure the energy being used to power the ESP32, even though this comes from the pack itself. A more accurate measurement would place the shunt resistor earlier in the circuit.
+\end{itemize}
+
+\subsection*{Software}
+
+I developed an Arduino app called Battery Bench that manages the task of discharging the pack and recording data during the test. This is all exposed in an attractive web interface (Figures~\ref{fig:dashboard-overview}--\ref{fig:dashboard-temperatures}).
+
+Since I selected an ESP32 dev board with a small display, the tester also provides live details on the screen (Figure~\ref{fig:tester-display}).
+
+\noindent
+\begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=0.84\linewidth]{assets/high level.png}
+  \captionof{figure}{Battery Bench web dashboard during a discharge test.}
+  \label{fig:dashboard-overview}
+\end{minipage}\par
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.89\linewidth]{assets/voltages.png}
+  \caption{Cell-group voltages before and after the load switches on. This pack is operating well, and all the cells are moving in lockstep.}
+  \label{fig:dashboard-voltages}
+
+  \medskip
+  \begin{minipage}[c]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{assets/temps.png}
+    \caption{Live temperature readings.}
+    \label{fig:dashboard-temperatures}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{assets/screen.jpg}
+    \caption{Tester display during discharge.}
+    \label{fig:tester-display}
+  \end{minipage}
+\end{figure}
+
+
+\subsection*{Test Results}
+I tested four different EGO packs and, where possible, discharged them until the lowest-voltage group hit 3.0~V. This does leave energy in the packs, and I don't believe you can ever safely get the \enquote{faceplate} number of amp-hours even out of a brand-new pack.
+
+\begin{itemize}
+  \item \textbf{A three-year-old 2.5~Ah pack.} This still showed most of its original capacity (2.2~Ah), and under discharge, there was very little difference between the cells.
+  \item \textbf{A six-year-old 2.5~Ah pack.} This one showed significant degradation, with around 1.8~Ah remaining.
+  \item \textbf{A ten-year-old 5~Ah pack.} This was the weakest of the packs I could discharge, with a capacity of about 3.3~Ah.
+  \item \textbf{A ten-year-old 2~Ah pack.} This was completely dead. It wouldn't charge, and I couldn't monitor it under discharge.
+\end{itemize}
+
+After testing the degraded packs, I dismantled them, removed the individual cells, and then charged and discharged each one using a commercial battery charger. The Battery Bench tool was able to identify the poorest cells, but it wasn't possible to tell early in the test which would be the worst. It also wasn't easy to tell how much energy was left in the remaining cells from their voltages alone.
+
+Given how time-consuming it is to disassemble and reassemble the pack, it makes sense to replace all the cells and not single out individual bad ones. If the pack were more easily rebuildable, it might be practical to consider partial replacement.
+
+\subsection*{Rebuilding Packs}
+
+After receiving no response to my repeated requests for proper repair instructions, I followed Thrifty Tool Shed's YouTube video \href{https://www.youtube.com/watch?v=_oIyDsFbgKk}{\enquote{EGO 5Ah Gen2 Repair - Cells Replaced}}\nocite{egoGen2RepairVideo} for guidance on replacing the cells, but I won't go into detail about that here. The procedure involves disassembling the pack, breaking the welded connections to the existing cells, and using a spot welder to connect the new cells.
+
+I consider myself fairly competent at this type of work, but it still took me over 2~hours to disassemble and rebuild a 28-cell, 5~Ah pack. It requires specialized tools, and it's particularly challenging because of the tight wiring, which exacerbates the risk of accidentally shorting the terminals.

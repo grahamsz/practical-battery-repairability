@@ -1,0 +1,45 @@
+% !TeX root = ../main.tex
+\section*{Approximate composition and recyclability}
+
+While the cells are the most intensive part to produce, there's still a lot of other material in these packs. The manufacturer would like the whole thing to be considered as a consumable, but I contend the battery pack should be thought of as a repairable consumer electronic device.
+
+Here's an approximate breakdown from my own measurements.
+
+\begin{figure}[htbp]
+\centering
+\begin{singlespace}
+\begin{tikzpicture}[font=\footnotesize, pack slice/.style={draw=black, line width=0.6pt}]
+  \pie[
+    radius=2.4,
+    rotate=90,
+    text=label,
+    hide number,
+    color={white},
+    style=pack slice,
+    before number=,
+    after number=\%
+  ]{
+    47.1/,
+    34.6/,
+    5.4/,
+    12.9/
+  }
+  \draw[thin] (174.78:2.4) -- (-2.8,0.4) -- (-3,0.4)
+    node[anchor=east,align=right,text width=3cm]
+    {14 lithium-ion cells\\613 g (47.1\%)};
+  \draw[thin] (321.84:2.4) -- (2.8,-2) -- (3,-2)
+    node[anchor=west,align=left,text width=3.4cm]
+    {Plastic housing and supports\\450 g (34.6\%)};
+  \draw[thin] (393.84:2.4) -- (2.8,0.8) -- (3,0.8)
+    node[anchor=west,align=left,text width=3.4cm]
+    {Keep Cool wax\\70 g (5.4\%)};
+  \draw[thin] (426.78:2.4) -- (2.8,2.6) -- (3,2.6)
+    node[anchor=west,align=left,text width=3.4cm]
+    {Electronics, wiring \& hardware\\167 g (12.9\%)};
+\end{tikzpicture}
+\caption{Estimated composition of a 14-cell EGO battery pack by weight.}
+\label{fig:pack-composition}
+\end{singlespace}
+\end{figure}
+
+Recycling rates vary by product category and country, but the UN's \emph{Global E-waste Monitor 2024} estimates that only 22.3\% of the e-waste generated in 2022 was documented as formally collected and recycled \autocite[30]{balde2024Ewaste}. Boulder County's Hazardous Materials Management Facility accepts lithium-ion batteries for recycling \autocite{boulderBatteryDisposal} and sends them to Veolia.\footnote{Shawn Thielke, Boulder County Hazardous Waste Specialist, confirmed the facility's use of Veolia in email correspondence with me.} Veolia's published process for electric vehicle batteries describes obtaining \enquote{black mass} from the cells and using hydrometallurgy to recover metals for reuse \autocite{veoliaBatteryRecycling}. It's unclear whether this process can reuse any of the plastic housing.

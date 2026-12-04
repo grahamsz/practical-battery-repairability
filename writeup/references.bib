@@ -1,66 +1,90 @@
-% Add external sources here using stable citation keys such as authorYearShortTitle.
-% Use @online for web pages, @report for manufacturer reports, and @article for papers.
-% The data/runs/manifest.csv records this project's primary experimental evidence.
+﻿
+% External sources for the battery repairability practicum.
+% Primary experimental evidence is recorded in data/runs/manifest.csv.
+
+@online{cecSecondLifeStorage,
+  author       = {{California Energy Commission}},
+  title        = {Cost-Effective Integration of Second-life {EV} Batteries with Solar {PV} Systems for Commercial Buildings},
+  maintitle    = {Energize Innovation},
+  url          = {https://www.energizeinnovation.fund/projects/cost-effective-integration-second-life-ev-batteries-solar-pv-systems-commercial-buildings},
+  urldate      = {2026-11-20}
+}
+
+@online{amtechNese,
+  author       = {{agniusm}},
+  title        = {{N.E.S.E.} the No Solder Module},
+  maintitle    = {Endless Sphere DIY EV Forum},
+  date         = {2017-05-03},
+  url          = {https://endless-sphere.com/sphere/threads/n-e-s-e-the-no-solder-module.88051/},
+  urldate      = {2026-11-20}
+}
+
+@online{openBatteryInformation,
+  author       = {Jansson, Martin},
+  title        = {Open Battery Information},
+  maintitle    = {GitHub},
+  url          = {https://github.com/mnh-jansson/open-battery-information},
+  urldate      = {2026-11-20}
+}
 
 @online{tedesco2023Lithium,
   author       = {Tedesco, Marco},
   title        = {The Paradox of Lithium},
-  maintitle    = {State of the Planet},
   organization = {Columbia Climate School},
+  maintitle    = {State of the Planet},
   date         = {2023-01-18},
   url          = {https://news.climate.columbia.edu/2023/01/18/the-paradox-of-lithium/},
   urldate      = {2026-11-04}
 }
 
-@report{usgs1996Lithium,
-  author      = {{U.S. Geological Survey}},
-  title       = {Mineral Commodity Summaries 1996},
-  shorttitle  = {Mineral Commodity Summaries 1996},
-  institution = {U.S. Geological Survey},
-  date        = {1996-01},
-  url         = {https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/lithium/lithimcs96.pdf},
-  urldate     = {2026-11-04},
-  note        = {Lithium chapter, pp. 96--97}
+@incollection{usgs1996Lithium,
+  author    = {Ober, Joyce A.},
+  title     = {Lithium},
+  booktitle = {Mineral Commodity Summaries 1996},
+  publisher = {U.S. Geological Survey},
+  date      = {1996-01},
+  pages     = {96--97},
+  url       = {https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/lithium/lithimcs96.pdf},
+  urldate   = {2026-11-04}
 }
 
-@report{usgs2026Minerals,
-  author      = {{U.S. Geological Survey}},
-  title       = {Mineral Commodity Summaries 2026},
-  shorttitle  = {Mineral Commodity Summaries 2026},
-  institution = {U.S. Geological Survey},
-  date        = {2026},
-  doi         = {10.3133/mcs2026},
-  url         = {https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf},
-  urldate     = {2026-11-04}
+@incollection{usgs2026Minerals,
+  author    = {Jaskula, Brian W.},
+  title     = {Lithium},
+  booktitle = {Mineral Commodity Summaries 2026},
+  publisher = {U.S. Geological Survey},
+  date      = {2026-02},
+  pages     = {118--119},
+  doi       = {10.3133/mcs2026},
+  url       = {https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf},
+  urldate   = {2026-11-04}
 }
 
-@online{smithsonianFranklin,
-  author       = {{National Museum of American History}},
-  title        = {Electrical Years: Part 2},
-  maintitle    = {The Electric Dr. Franklin},
-  organization = {Smithsonian Institution},
-  url          = {https://americanhistory.si.edu/explore/exhibitions/electric-dr-franklin/online/electrical-years-2},
-  urldate      = {2026-11-04}
+@online{franklinElectricalBattery,
+  author    = {Franklin, Benjamin},
+  title     = {Letter to Peter Collinson},
+  maintitle = {Benjamin Franklin Historical Society},
+  date      = {1749-04-29},
+  url       = {https://www.benjamin-franklin-history.org/franklin-collison-april-29-1749/},
+  urldate   = {2026-12-03}
 }
 
 @online{harperBattery,
   author       = {Harper, Douglas},
   title        = {Battery},
   maintitle    = {Online Etymology Dictionary},
-  organization = {Online Etymology Dictionary},
   url          = {https://www.etymonline.com/word/battery},
   urldate      = {2026-11-04}
 }
 
 @report{balde2024Ewaste,
-  author      = {Bald\'e, Cornelis P. and Kuehr, Ruediger and Yamamoto, Tales and McDonald, Rosie and D'Angelo, Elena and Althaf, Shahana and Bel, Garam and Deubzer, Otmar and Fernandez-Cubillo, Elena and Forti, Vanessa and Gray, Vanessa and Herat, Sunil and Honda, Shunichi and Iattoni, Giulia and Khetriwal, Deepali S. and Luda di Cortemiglia, Vittoria and Loubuntsova, Yuliya and Nnorom, Innocent and Pralat, No\'emie and Wagner, Michelle},
+  author      = {Baldé, Cornelis P. and others},
   title       = {The Global E-waste Monitor 2024},
   institution = {{International Telecommunication Union} and {United Nations Institute for Training and Research}},
-  date        = {2024-11},
-  edition     = {2},
+  date        = {2024},
   location    = {Geneva and Bonn},
-  url         = {https://www.itu.int/hub/publication/d-gen-e_waste-01-2024/},
-  urldate     = {2026-11-04}
+  url         = {https://ewastemonitor.info/wp-content/uploads/2024/03/GEM_2024_18-03_web_page_per_page_web.pdf},
+  urldate     = {2026-12-03}
 }
 
 @online{boulderBatteryDisposal,
@@ -78,18 +102,101 @@
 }
 
 @online{itu2024EwasteRelease,
-  author       = {{International Telecommunication Union}},
-  title        = {Electronic Waste Rising Five Times Faster Than Documented E-waste Recycling: {UN}},
-  date         = {2024-03-20},
-  type         = {Press release},
-  url          = {https://www.itu.int/en/mediacentre/pages/pr-2024-03-20-e-waste-recycling.aspx},
-  urldate      = {2026-11-04}
+  author  = {{International Telecommunication Union}},
+  title   = {Electronic Waste Rising Five Times Faster Than Documented E-waste Recycling: {UN}},
+  date    = {2024-03-20},
+  type    = {Press release},
+  url     = {https://www.itu.int/en/mediacentre/pages/pr-2024-03-20-e-waste-recycling.aspx},
+  urldate = {2026-11-04}
 }
 
 @online{colorado2024RightToRepair,
   author  = {{Colorado General Assembly}},
-  title   = {{HB24-1121}: Consumer Right to Repair Digital Electronic Equipment},
-  date    = {2024},
-  url     = {https://www.leg.colorado.gov/bills/hb24-1121},
-  urldate = {2026-11-04}
+  title   = {House Bill 24-1121: Consumer Right to Repair Digital Electronic Equipment},
+  date    = {2024-05-28},
+  url     = {https://www.leg.colorado.gov/bill_files/41211/download},
+  urldate = {2026-12-03}
+}
+
+@online{llavalleEgoBatterySnifferFirmware,
+  author       = {{llavalle}},
+  title        = {{EgoBatterySnifferFirmware}},
+  maintitle    = {GitHub},
+  url          = {https://github.com/llavalle/EgoBatterySnifferFirmware},
+  urldate      = {2026-12-03}
+}
+
+@online{espressifRmtEsp32s3,
+  author       = {{Espressif Systems}},
+  title        = {Remote Control Transceiver ({RMT})},
+  maintitle    = {{ESP-IDF} Programming Guide for {ESP32-S3}},
+  version      = {5.5.4},
+  url          = {https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/peripherals/rmt.html},
+  urldate      = {2026-12-03}
+}
+
+@online{infineonIrl540ns,
+  author       = {{Infineon Technologies}},
+  title        = {{IRL540NS/LPbF} Power {MOSFET}},
+  type         = {Datasheet},
+  url          = {https://www.infineon.com/assets/row/public/documents/24/49/infineon-irl540ns-datasheet-en.pdf},
+  urldate      = {2026-12-03}
+}
+
+@online{microchipMcp1402,
+  author       = {{Microchip Technology}},
+  title        = {{MCP1401/02}: Tiny 500 mA, High-Speed Power {MOSFET} Driver},
+  type         = {Datasheet},
+  date         = {2014},
+  url          = {https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20002052D.pdf},
+  urldate      = {2026-12-03}
+}
+
+@online{tiLm5164,
+  author       = {{Texas Instruments}},
+  title        = {{LM5164} 100 V Input, 1 A Synchronous Buck {DC/DC} Converter With Ultra-Low {IQ}},
+  shorttitle   = {{LM5164} Datasheet},
+  type         = {Datasheet},
+  date         = {2026-02},
+  url          = {https://www.ti.com/lit/ds/symlink/lm5164.pdf},
+  urldate      = {2026-12-03}
+}
+
+@online{tiIna228,
+  author       = {{Texas Instruments}},
+  title        = {{INA228} 85 V, 20-Bit, Ultra-Precise Power/Energy/Charge Monitor With {I2C} Interface},
+  shorttitle   = {{INA228} Datasheet},
+  type         = {Datasheet},
+  date         = {2022-05},
+  url          = {https://www.ti.com/lit/ds/symlink/ina228.pdf},
+  urldate      = {2026-12-03}
+}
+
+@online{tiIna238,
+  author       = {{Texas Instruments}},
+  title        = {{INA238} 85 V, 16-Bit, High-Precision Power Monitor With {I2C} Interface},
+  shorttitle   = {{INA238} Datasheet},
+  type         = {Datasheet},
+  date         = {2025-05},
+  url          = {https://www.ti.com/lit/ds/symlink/ina238.pdf},
+  urldate      = {2026-12-03}
+}
+
+@report{whoiLithiumBatterySafety,
+  author   = {{Woods Hole Oceanographic Institution}},
+  title    = {Lithium Battery Safety Procedure},
+  number   = {SG-10},
+  version  = {1},
+  date     = {2011-02-23},
+  url      = {https://www.whoi.edu/fileserver.do?id=232144&p=19610&pt=2},
+  urldate  = {2026-12-03}
+}
+
+@online{egoGen2RepairVideo,
+  author    = {{Thrifty Tool Shed}},
+  title     = {{EGO 5Ah Gen2 Repair - Cells Replaced}},
+  maintitle = {YouTube},
+  date      = {2024-08-06},
+  url       = {https://www.youtube.com/watch?v=_oIyDsFbgKk},
+  urldate   = {2026-12-03}
 }

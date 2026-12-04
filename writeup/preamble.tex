@@ -1,0 +1,34 @@
+% !TeX root = main.tex
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\usepackage{csquotes}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{pgf-pie}
+\usepackage[automark,singlespacing=true]{scrlayer-scrpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=mla,autocite=inline,
+    dashed=false]{biblatex}
+\DefineBibliographyExtras{english}{\uspunctuation}
+\addbibresource{references.bib}
+
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+% Preserve the former double-spaced baseline distance at paragraph breaks.
+\setlength{\parskip}{9pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\thempfootnote}{\fnsymbol{mpfootnote}}
+% Use a restrained sans-serif heading hierarchy.
+\setkomafont{section}{\sffamily\bfseries\large}
+\setkomafont{subsection}{\sffamily\bfseries\normalsize}
+\setkomafont{pageheadfoot}{\normalfont\normalsize}
+\RedeclareSectionCommand[beforeskip=1.5\baselineskip,
+  afterskip=0.4\baselineskip]{section}
+\clearpairofpagestyles
+\ohead{\pagemark}
+\pagestyle{scrheadings}
+\hypersetup{
+  pdftitle={Practical Battery Repairability},
+  pdfauthor={Graham Stewart}
+}

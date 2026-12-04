@@ -1,0 +1,11 @@
+% !TeX root = ../main.tex
+\section*{Project and contribution}
+This project explores the repairability of power tool batteries. In particular, I've chosen to work on the EGO \enquote{Arc Lithium} platform because its battery packs have a moderately advanced internal management system, and some early work I found online suggested that I could interrogate the packs for the status of all the individual cells \autocite{llavalleEgoBatterySnifferFirmware}.
+\par
+We wouldn't tolerate Apple telling us that our iPhones needed to be replaced because their LiPo battery cells had reached the end of their usable lives, but we're supposed to accept that power tool battery packs are effectively consumable and recycle their plastic cases, circuit boards, and wiring along with the defective cells.
+\par
+While it's quite possible to take the pack apart and test the individual cells, this is especially time-consuming. As part of this project, I built a tool that can monitor the cells in the pack under load and help identify whether some are failing faster than others. I also set out to experiment with rebuilding those packs, investigate how the battery management system affects consumer repair, and determine whether it's possible to recover usable cells from packs in which some of the other cells have failed.
+\par
+This project is also timely because Colorado House Bill 24-1121 took effect on January 1, 2026, providing a far-reaching consumer right to repair digital electronic equipment \autocite[12]{colorado2024RightToRepair}. While this law specifically excludes power tools \autocite[9]{colorado2024RightToRepair}, my position is that EGO's battery packs are electronic devices in their own right and can be used in a variety of consumer devices like radios and fans.
+\par
+This project is open-sourced under the MIT license. The project documents, drawings, code, and designs are available at \url{https://github.com/grahamsz/practical-battery-repairability}.
